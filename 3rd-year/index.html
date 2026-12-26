@@ -243,7 +243,7 @@ footer b{color:var(--ink);font-size:16px}
 .inst{border:0;font-size:14px;font-weight:600;padding:0 14px;min-height:40px;border-radius:99px;background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .inst[hidden]{display:none}
 .bact{display:flex;align-items:center;gap:10px}
-@media(max-width:520px){.bact .by{display:none}}
+@media(max-width:520px){.brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.bact{display:contents}.bact .by{grid-column:1;grid-row:2;justify-self:start;font-size:13px;padding:4px 11px}.bact .inst{grid-column:2;grid-row:1/3}}
 dialog{border:0;border-radius:16px;padding:22px;max-width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(8,10,20,.55)}
 dialog ol{padding-left:20px;margin:12px 0 0}
@@ -256,6 +256,7 @@ dialog li{margin:8px 0}
 @media(max-width:900px){.subrow{grid-template-columns:minmax(0,1fr);margin-top:12px}.sb{padding:8px 10px;min-height:56px}.sb b{font-size:17px}.sb b::before{display:none!important}.sb span{font-size:13px}}
 @media(max-width:760px){.sb .qn2{display:none}}
 @media(max-width:520px){.subs{gap:6px}.sb{padding:8px}.sb b{font-size:16px}.sb span{font-size:12px}.brand{font-size:19px;gap:8px}.inst .w{display:none}.inst{padding:0 12px}.brow{flex-wrap:nowrap}}
+@media(max-width:374px){.sb{padding:8px 6px}.sb b{font-size:14px}.sb span{font-size:11px}.sb b span{font-size:inherit}.brand{font-size:17px}}
 @media(max-width:600px){.fig:last-child:nth-child(odd){grid-column:1/-1;border-left:0;padding-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
