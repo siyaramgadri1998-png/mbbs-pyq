@@ -13,6 +13,9 @@ It is built from the analysis Markdown files with `tools/build_mercury.py` and `
 **3rd year** (Ophthalmology, FMT, PSM, ENT) is a separate site: https://siyaramgadri1998-png.github.io/mbbs-pyq/3rd-year/
 Its data is built from the analysis Markdown files with `tools/build_3rd_year.py`; `tools/make_art_3rd_year.py` draws its subject backgrounds and `tools/make_offline_1st_year.py FILE 3rd-year` packs it into one offline HTML file.
 
+The same 3rd year questions also have a scroll-driven site, where a lamp lights each subject: https://siyaramgadri1998-png.github.io/mbbs-pyq/3rd-year-scroll/
+`tools/make_scroll_3rd_year.py` builds it from `3rd-year/index.html` and `tools/scroll_3rd_year.html`, so run it again after the 3rd year page changes.
+
 For every question you can see its subject and chapter, which papers it came in (University, GMERS, Zydus and others) and how many times it was repeated.
 
 - **Overview**: most-asked chapters, top 10 questions, marks pattern
@@ -29,6 +32,6 @@ For every question you can see its subject and chapter, which papers it came in 
 | Pathology | 45 | 335 |
 | Microbiology | 40 | 344 |
 
-All three sites can be installed as separate apps (**Install app** button) and work offline.
+All the sites can be installed as separate apps (**Install app** button) and work offline.
 
 Made by **@siyaram1998**
