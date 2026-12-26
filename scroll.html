@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2nd Year PYQ: the questions that come back</title>
+<meta name="description" content="Scroll through every descriptive question from second-year MBBS Pharmacology, Pathology and Microbiology papers and see which ones keep coming back.">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#dbe7ef">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* A Ziehl-Neelsen slide: everything starts stained carbol-fuchsin red, the scroll washes it, and only
+   questions asked in more than one paper keep the stain. --stain is the page's single accent. */
+:root{color-scheme:light;--slide:#dbe7ef;--paper:#f1f6f9;--ink:#0c2135;--mut:#45596c;--line:#bccdd9;--stain:#bd0f4b;--blue:#5d88ad;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--slide);overflow-x:clip}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--stain);outline-offset:3px}
+h1,h2,.num{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:750;letter-spacing:-.035em;line-height:1;margin:0;text-wrap:balance}
+.skip{position:fixed;left:16px;top:-80px;z-index:9;background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px}
+.skip:focus{top:12px}
+.nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) max(20px,3vw) 12px}
+.nav b{font:750 17px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.pill:hover{background:var(--stain)}
+/* stage */
+.stage{position:relative;height:600svh}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.beat{position:absolute;left:max(20px,5vw);top:50%;width:min(34vw,520px);translate:0 -50%;pointer-events:none}
+.beat+.beat{opacity:0}
+.beat h1{font-size:clamp(44px,5.4vw,88px)}
+.beat h2{font-size:clamp(40px,4.8vw,76px)}
+.beat p{font-size:clamp(16px,1.25vw,19px);max-width:36ch;margin:22px 0 0}
+.beat .live{font-size:clamp(60px,8vw,128px);color:var(--stain);font-variant-numeric:tabular-nums;margin:0;max-width:none}
+.beat .live+p{margin-top:4px}
+.lab{position:absolute;left:0;top:0;text-align:center;font-size:14px;line-height:1.3;opacity:0;white-space:nowrap;pointer-events:none}
+.lab b{display:block;font-size:16px}
+.tip{position:absolute;left:max(20px,5vw);right:max(20px,5vw);bottom:max(20px,env(safe-area-inset-bottom));margin:0;text-align:right;font-weight:600;pointer-events:none;opacity:0}
+.hint{position:absolute;left:max(20px,5vw);bottom:28px;margin:0;font-size:14px;font-weight:600}
+@media(max-width:800px),(max-aspect-ratio:1/1){.beat{top:84px;translate:none;width:auto;right:20px}.beat p{margin-top:12px}.beat h1{font-size:clamp(38px,11vw,72px)}.beat h2{font-size:clamp(36px,10vw,68px)}.beat .live{font-size:clamp(56px,17vw,110px)}.lab{font-size:13px}.lab b{font-size:14px}.hint{bottom:18px}.tip{text-align:center;font-size:14px;line-height:1.35;bottom:14px}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){.beat{top:54%}.beat h1,.beat h2{font-size:clamp(28px,9.5vh,44px)}.beat .live{font-size:60px}.beat p{font-size:15px;margin-top:10px}.hint{bottom:12px}}
+/* list */
+.list{position:relative;background:var(--paper);border-radius:28px 28px 0 0;padding:clamp(56px,8vw,112px) max(20px,5vw)}
+.list>*{max-width:1080px;margin-left:auto;margin-right:auto}
+.list h2{font-size:clamp(36px,5vw,64px)}
+.lede{margin-top:16px;color:var(--mut);font-size:18px}
+.lede span{max-width:58ch;display:block}
+.bar{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:32px}
+.bar input,.bar select{width:100%;height:52px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 16px;font-size:16px}
+.bar input::placeholder{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px;padding-bottom:22px;border-bottom:2px solid var(--ink)}
+.chips div{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{margin-top:18px;color:var(--mut);font-weight:600}
+ol{list-style:none;padding:0}
+#rows{margin-top:6px}
+.q{position:relative;border-bottom:1px solid var(--line)}
+.q summary{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start;padding:20px 116px 20px 0;cursor:pointer;list-style:none}
+.q summary::-webkit-details-marker{display:none}
+.num{font-size:54px;line-height:.9;color:var(--stain);font-variant-numeric:tabular-nums}
+.q.one .num{color:var(--blue)}
+.num small{display:block;font:600 13px/1.3 Inter,sans-serif;letter-spacing:0;color:var(--mut);margin-top:6px}
+.t{display:block;font-weight:600;font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+.q summary:hover .t{color:var(--stain)}
+.m{display:block;color:var(--mut);font-size:14px;margin-top:6px}
+.done .t{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1px}
+.acts{position:absolute;right:0;top:16px;display:flex;gap:8px}
+.acts button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.acts button:active{transform:scale(.9)}
+.acts svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.acts [aria-pressed=true]{background:var(--stain);border-color:var(--stain);color:#fff}
+.acts [data-star][aria-pressed=true] svg{fill:currentColor}
+.ps{padding:0 0 24px 100px;margin:0}
+.ps li{padding:8px 0}
+.ps li+li{border-top:1px dashed var(--line)}
+.ps span{color:var(--mut);font-size:14px}
+.ps p{margin:2px 0 0}
+.none{padding:32px 0}
+#more{margin-top:28px}
+@media(max-width:640px){.bar{grid-template-columns:minmax(0,1fr)}.q summary{grid-template-columns:52px minmax(0,1fr);gap:12px;padding-right:54px}.num{font-size:38px}.t{font-size:16px}.acts{flex-direction:column}.q{min-height:128px}.ps{padding-left:0}}
+footer{background:var(--ink);color:#e3edf4;padding:clamp(56px,8vw,104px) max(20px,5vw) max(40px,env(safe-area-inset-bottom))}
+footer h2{font-size:clamp(34px,7vw,104px)}
+footer p{max-width:62ch;color:#a9bdcc}
+footer .pill{background:#e3edf4;color:var(--ink);margin-top:12px}
+footer .pill:hover{background:#fff}
+.js [data-reveal]{opacity:0;transform:translate3d(0,24px,0);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js [data-reveal]{opacity:1;transform:none;transition:none}.acts button{transition:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#list">Skip to the question list</a>
+<main>
+<section class="stage" id="stage" aria-label="How often questions repeat">
+  <div class="pin">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="beat"><h1><span data-n="total">1,069</span> questions. Which come back?</h1><p>Every descriptive question from <span data-n="papers">136</span> second-year papers, <span data-n="years">2021 to 2026</span>. One mark on this slide is one question.</p></div>
+    <div class="beat"><h2>Sort them by subject.</h2><p>Capsules are Pharmacology, cells are Pathology, rods are Microbiology.</p></div>
+    <div class="beat"><h2 class="num live" id="live">1,069</h2><p><b>still stained.</b> Wash the slide: <span data-n="once">718</span> questions came in only one paper and lose their colour. The rest came in two or more.</p></div>
+    <div class="beat"><h2><span data-n="five">45</span> never let go.</h2><p>Each came in five or more papers. The number says how many. Tap one to read it.</p></div>
+    <div class="lab"><b>Pharmacology</b><span data-n="pharma">390</span></div>
+    <div class="lab"><b>Pathology</b><span data-n="patho">335</span></div>
+    <div class="lab"><b>Microbiology</b><span data-n="micro">344</span></div>
+    <div class="nav"><b>2nd Year PYQ</b><a class="pill" href="#list">Question list</a></div>
+    <p class="hint" id="hint">Scroll to wash the slide ↓</p>
+    <p class="tip" id="tip"></p>
+  </div>
+</section>
+<section class="list" id="list" tabindex="-1">
+  <h2 data-reveal>Start with what repeats.</h2>
+  <p class="lede" data-reveal><span>The list opens on questions from five or more papers. Loosen the filter to reach the rest. Open a question to see its papers.</span></p>
+  <div class="bar">
+    <input id="s" type="search" placeholder="Search, e.g. gout, malaria" aria-label="Search questions" autocomplete="off">
+    <select id="ch" aria-label="Chapter"></select>
+  </div>
+  <div class="chips">
+    <div role="group" aria-label="Subject"><button class="chip" data-k="sub" data-v="">All</button><button class="chip" data-k="sub" data-v="pharma">Pharma</button><button class="chip" data-k="sub" data-v="patho">Patho</button><button class="chip" data-k="sub" data-v="micro">Micro</button></div>
+    <div role="group" aria-label="Asked in at least"><button class="chip" data-k="min" data-v="5">5+ papers</button><button class="chip" data-k="min" data-v="3">3+</button><button class="chip" data-k="min" data-v="2">2+</button><button class="chip" data-k="min" data-v="1">Any</button></div>
+    <div><button class="chip" data-k="star" data-v="1">Starred</button></div>
+  </div>
+  <p class="count" id="count" role="status">Loading questions…</p>
+  <ol id="rows"></ol>
+  <p><button class="pill" id="more" hidden></button></p>
+</section>
+</main>
+<footer>
+  <h2>Made by @siyaram1998</h2>
+  <p>Counts are the number of different papers a question appeared in: <span data-n="papers">136</span> university and college papers. MCQs are not included. A question that came often is not certain to come again. Stars and ticks are saved in this browser and shared with the full explorer.</p>
+  <a class="pill" href="./">Open papers and year map</a>
+</footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SUBS=['pharma','patho','micro'];
+const clamp=v=>Math.min(1,Math.max(0,v)),lerp=(a,b,t)=>a+(b-a)*t,range=(v,a,b)=>clamp((v-a)/(b-a)),smooth=t=>t*t*(3-2*t);
+const fmt=n=>n.toLocaleString('en-US');
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+/* same keys as index.html, so stars and ticks are shared */
+const load=k=>{try{return new Set(JSON.parse(localStorage.getItem(k))||[])}catch(e){return new Set()}};
+const toggle=(k,id)=>{const s=load(k);s.has(id)?s.delete(id):s.add(id);try{localStorage.setItem(k,JSON.stringify([...s]))}catch(e){}return s.has(id)};
+let Q=[],D={};
+
+/* ---------- stage ---------- */
+/* progress windows
+   .00-.10  the smear: every question, all stained
+   .12-.30  marks sort into three plates
+   .42-.60  the wash crosses left to right; one-paper questions lose the stain
+   .70-.86  five-plus questions gather, grow and show their count */
+const W={split:[.12,.3],wash:[.42,.6],gather:[.7,.86]};
+const BEATS=[[-1,-.5,.1,.14],[.17,.22,.36,.4],[.41,.45,.64,.68],[.74,.8,2,3]];
+const stage=$('#stage'),cv=$('#cv'),cx=cv.getContext('2d'),beats=$$('.beat'),labs=$$('.lab'),live=$('#live'),tip=$('#tip'),hint=$('#hint');
+const STAIN='#bd0f4b',BLUE='#5d88ad';
+let G=null,sp=-1,drawn=-1,hot=null,sprites={},liveN=-1;
+function sprite(shape,col,s,dpr){
+  const c=document.createElement('canvas'),n=Math.ceil(s*2.4*dpr);c.width=c.height=n;
+  const x=c.getContext('2d');x.translate(n/2,n/2);x.scale(s*dpr,s*dpr);x.fillStyle=x.strokeStyle=col;
+  if(shape==='pharma'){x.beginPath();x.roundRect(-.95,-.42,1.9,.84,.42);x.globalAlpha=.45;x.fill();x.globalAlpha=1;x.beginPath();x.roundRect(-.95,-.42,.95,.84,[.42,0,0,.42]);x.fill();}
+  else if(shape==='patho'){x.globalAlpha=.32;x.beginPath();x.arc(0,0,.8,0,7);x.fill();x.globalAlpha=1;x.beginPath();x.arc(.12,-.08,.4,0,7);x.fill();}
+  else{x.lineWidth=.42;x.lineCap='round';x.beginPath();x.moveTo(-.72,.1);x.quadraticCurveTo(0,-.24,.72,.1);x.stroke();}
+  return c;
+}
+const spiral=(i,n,R)=>{const r=R*Math.sqrt((i+.5)/n),a=i*2.39996;return[Math.cos(a)*r,Math.sin(a)*r]};
+function layout(){
+  const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=w*dpr;cv.height=h*dpr;
+  const tall=w<=800||w<=h;
+  /* each scene fills the space under its own copy */
+  const under=(...i)=>Math.max(...i.map(i=>beats[i].offsetTop+beats[i].offsetHeight))+14;
+  const field=i=>{const t=under(i);return tall?{x:w/2,y:(t+h-56)/2,r:Math.min(w/2-14,(h-56-t)/2)}:{x:w*.7,y:h*.5,r:Math.min(w*.265,h*.41)}};
+  const F=field(0),E=field(3),top=under(1,2);
+  let P,pr;
+  if(tall){pr=Math.min(w*.22,(h-top-110)/4);const gx=Math.max(pr*1.12,56),y0=top+Math.max(0,(h-top-110-pr*4)/2);P=[[w*.5-gx,y0+pr],[w*.5+gx,y0+pr],[w*.5,y0+pr*3+50]];}
+  else{pr=Math.min(w*.092,h*.27);P=[0,1,2].map(i=>[w*(.495+i*.2),h*.48]);}
+  const s=pr/11.5,S=Math.max(s,F.r/26);
+  sprites={};SUBS.forEach(k=>{sprites[k]=[sprite(k,STAIN,S,dpr),sprite(k,BLUE,S,dpr)]});
+  const seen={};
+  Q.forEach((q,i)=>{
+    const a=spiral(q.o,Q.length,F.r);q.ax=F.x+a[0];q.ay=F.y+a[1];q.ex=E.x+a[0]*E.r/F.r;q.ey=E.y+a[1]*E.r/F.r;
+    const j=seen[q.k]=(seen[q.k]??-1)+1,b=spiral(j,D[q.k].q.length,pr),c=P[SUBS.indexOf(q.k)];
+    q.bx=c[0]+b[0];q.by=c[1]+b[1];
+  });
+  const x0=P[0][0]-pr,x1=P[1][0]+pr,xr=tall?x1:P[2][0]+pr;
+  Q.forEach(q=>q.w=clamp((q.bx-x0)/(xr-x0)));
+  /* pack the five-plus circles: start on a spiral, push overlaps apart, scale to the field */
+  const C=Q.filter(q=>q.f>=5).sort((a,b)=>b.f-a.f);
+  C.forEach((q,i)=>{[q.cx,q.cy]=spiral(i,C.length,6);q.rad=Math.sqrt(q.f)*.36;});
+  for(let n=0;n<160;n++)C.forEach((a,i)=>{a.cx*=.995;a.cy*=.995;for(let j=i+1;j<C.length;j++){const b=C[j],dx=b.cx-a.cx,dy=b.cy-a.cy,d=Math.hypot(dx,dy)||.01,o=(a.rad+b.rad+.08-d)/2;if(o>0){const ux=dx/d*o,uy=dy/d*o;a.cx-=ux;a.cy-=uy;b.cx+=ux;b.cy+=uy;}}});
+  const e=Math.max(...C.map(q=>Math.hypot(q.cx,q.cy)+q.rad)),k=E.r/e;
+  C.forEach(q=>{q.cx=E.x+q.cx*k;q.cy=E.y+q.cy*k;q.rad*=k;});
+  labs.forEach((l,i)=>l.style.transform=`translate(${P[i][0]}px,${P[i][1]+pr+10}px) translateX(-50%)`);
+  G={w,h,dpr,s,S,C,big:F.r/26/S,small:s/S};drawn=-1;
+}
+function draw(p){
+  const {w,h,dpr,S,C}=G;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,h);
+  const g=smooth(range(p,...W.gather)),wa=W.wash[0],wd=W.wash[1]-W.wash[0],size=S*2.4;
+  let held=0;
+  for(const q of Q){
+    const t=smooth(range(p,W.split[0]+q.d*.07,W.split[1]-.07+q.d*.07));
+    let x=lerp(q.ax,q.bx,t),y=lerp(q.ay,q.by,t),z=lerp(G.big,G.small,t),al=1;
+    const ws=q.f>1?0:range(p,wa+q.w*wd*.8,wa+q.w*wd*.8+wd*.2);
+    if(ws<.5)held++;
+    if(g){
+      if(q.f>=5){x=lerp(x,q.cx,g);y=lerp(y,q.cy,g);al=1-range(g,.55,.95);}
+      else{x=lerp(x,q.ex,g);y=lerp(y,q.ey,g);z=lerp(z,G.big,g);al=1-.86*g;}
+    }
+    if(al<=0)continue;
+    const a=q.rot+t*2+g*2,c=Math.cos(a)*z*dpr,n=Math.sin(a)*z*dpr;
+    cx.setTransform(c,n,-n,c,x*dpr,y*dpr);
+    const [red,blue]=sprites[q.k];
+    if(ws<1){cx.globalAlpha=al*(1-ws);cx.drawImage(red,-size/2,-size/2,size,size);}
+    if(ws>0){cx.globalAlpha=al*ws*.62;cx.drawImage(blue,-size/2,-size/2,size,size);}
+  }
+  cx.setTransform(dpr,0,0,dpr,0,0);
+  if(g>.3){
+    const v=range(g,.3,1);cx.textAlign='center';cx.textBaseline='middle';
+    for(const q of C){
+      const x=lerp(q.bx,q.cx,g),y=lerp(q.by,q.cy,g),r=q.rad*v;
+      cx.globalAlpha=v;cx.fillStyle=q===hot?'#0c2135':STAIN;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();
+      cx.fillStyle='#fff';cx.font=`750 ${r*1.05}px Archivo,sans-serif`;cx.fillText(q.f,x,y+r*.06);
+    }
+  }
+  cx.globalAlpha=1;
+  if(held!==liveN){liveN=held;live.textContent=fmt(held);}
+  beats.forEach((b,i)=>{const [a,c,d,e]=BEATS[i],o=smooth(range(p,a,c))*(1-smooth(range(p,d,e)));b.style.opacity=o;b.style.transform=`translate3d(0,${(1-range(p,a,c))*24-range(p,d,e)*24}px,0)`;});
+  const lo=range(p,.24,.3)*(1-range(p,.66,.71));labs.forEach(l=>l.style.opacity=lo);
+  hint.style.opacity=1-range(p,.01,.05);tip.style.opacity=range(p,.84,.88);
+}
+let last=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  const ease=1-Math.exp((last-now)/110);last=now;
+  if(!G)return;
+  const b=stage.getBoundingClientRect();if(b.bottom<0)return;
+  const p=clamp(-b.top/(b.height-innerHeight));
+  sp=sp<0||still.matches||Math.abs(p-sp)<.0003?p:lerp(sp,p,ease);
+  if(sp!==drawn){draw(sp);drawn=sp;}
+}
+const hit=e=>{if(!G||sp<.84)return null;const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;return G.C.find(q=>Math.hypot(q.cx-x,q.cy-y)<=q.rad)||null};
+cv.addEventListener('pointermove',e=>{const q=hit(e);if(q===hot)return;hot=q;drawn=-1;cv.style.cursor=q?'pointer':'';tip.textContent=q?short(q.t):'';});
+cv.addEventListener('pointerleave',()=>{hot=null;drawn=-1;tip.textContent='';});
+cv.addEventListener('click',e=>{const q=hit(e);if(q)show(q);});
+const short=t=>t.length>90?t.slice(0,88).replace(/\s+\S*$/,'')+'…':t;
+
+/* ---------- list ---------- */
+const F={sub:'',min:'5',star:'',ch:'',s:''};let limit=60;
+const ICON={star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 17l-5.400 2.900 1.100-6.100-4.500-4.200 6.100-.8z"/></svg>',done:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.200 4.200L19 7"/></svg>'};
+function chapters(){
+  $('#ch').innerHTML='<option value="">All chapters</option>'+SUBS.filter(k=>!F.sub||k===F.sub).map(k=>`<optgroup label="${D[k].name}">`+D[k].chapters.map((c,i)=>`<option value="${k}:${i}">${c.no}. ${esc(c.n)}</option>`).join('')+'</optgroup>').join('');
+  $('#ch').value=F.ch;
+}
+function render(){
+  const star=load('pyq.star'),done=load('pyq.done'),terms=F.s.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits=Q.filter(q=>(!F.sub||q.k===F.sub)&&q.f>=+F.min&&(!F.ch||F.ch===q.k+':'+q.c)&&(!F.star||star.has(q.key))&&terms.every(t=>q.lc.includes(t)));
+  $$('.chip').forEach(b=>b.setAttribute('aria-pressed',F[b.dataset.k]===b.dataset.v));
+  $('#count').textContent=fmt(hits.length)+(hits.length===1?' question':' questions')+', most asked first';
+  $('#rows').innerHTML=hits.slice(0,limit).map(q=>`<li class="q${q.f===1?' one':''}${done.has(q.key)?' done':''}" data-key="${esc(q.key)}"><details><summary><span class="num">${q.f}<small>${q.f===1?'paper':'papers'}</small></span><span><span class="t">${esc(q.t)}</span><span class="m">${q.m} marks · ${esc(D[q.k].name)} · ${esc(D[q.k].chapters[q.c].n)}</span></span></summary></details><div class="acts"><button data-star aria-pressed="${star.has(q.key)}" aria-label="Star for revision" title="Star for revision">${ICON.star}</button><button data-done aria-pressed="${done.has(q.key)}" aria-label="Mark as done" title="Mark as done">${ICON.done}</button></div></li>`).join('')
+    ||`<li class="none">${F.star&&!star.size?'Nothing starred yet. Tap the star on any question to keep it here.':'No question matches. <button class="chip" id="reset">Clear filters</button>'}</li>`;
+  const left=hits.length-limit;$('#more').hidden=left<=0;$('#more').textContent=`Show ${Math.min(60,left)} more of ${fmt(left)}`;
+}
+function set(o){
+  Object.assign(F,o);
+  if('sub' in o&&F.sub&&F.ch&&!F.ch.startsWith(F.sub+':'))F.ch='';
+  if('sub' in o)chapters();
+  limit=60;render();
+}
+/* a search, a chapter or the starred list should look through everything, not only the 5+ questions */
+const wide=on=>on&&F.min==='5'?{min:'1'}:{};
+function show(q){
+  $('#s').value='';set({sub:'',min:'5',star:'',ch:'',s:''});
+  const li=$$('.q').find(l=>l.dataset.key===q.key);if(!li)return;
+  li.querySelector('details').open=true;li.scrollIntoView({block:'center'});li.querySelector('summary').focus({preventScroll:true});
+}
+$('#rows').addEventListener('toggle',e=>{
+  const d=e.target;if(!d.open||d.children.length>1)return;
+  const q=Q.find(q=>q.key===d.closest('.q').dataset.key);
+  d.insertAdjacentHTML('beforeend','<ol class="ps">'+q.p.map(id=>{const p=D[q.k].P[id],r=(q.r||[]).find(r=>r[0]===id);return `<li><b>${esc(p.l)}</b>${r?` <span>${esc(r[1])}</span><p>${esc(r[3])}</p>`:''}</li>`}).join('')+'</ol>');
+},true);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='more'){limit+=60;render();return;}
+  if(b.id==='reset'){$('#s').value='';set({sub:'',min:'5',star:'',ch:'',s:''});return;}
+  if(b.dataset.k){const {k,v}=b.dataset;set(k==='star'?{star:F.star?'':'1',...wide(!F.star)}:{[k]:v});return;}
+  const li=b.closest('.q');if(!li)return;
+  const star='star' in b.dataset,on=toggle(star?'pyq.star':'pyq.done',li.dataset.key);
+  b.setAttribute('aria-pressed',on);if(!star)li.classList.toggle('done',on);
+});
+$('#ch').addEventListener('change',e=>set({ch:e.target.value,...wide(e.target.value)}));
+let ty;$('#s').addEventListener('input',e=>{clearTimeout(ty);ty=setTimeout(()=>{const s=e.target.value.trim();set({s,...wide(s)})},140);});
+
+/* ---------- start ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -10% 0px'});
+$$('[data-reveal]').forEach(e=>io.observe(e));
+/* the questions live only in index.html; read them from there so the two pages never disagree */
+fetch('index.html').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.text()}).then(async t=>{
+  const doc=new DOMParser().parseFromString(t,'text/html');
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  SUBS.forEach(k=>{
+    const d=D[k]=JSON.parse(doc.getElementById('data-'+k).textContent);
+    d.P=Object.fromEntries(d.papers.map(p=>[p.id,p]));
+    d.q.forEach(q=>{Q.push(Object.assign(q,{k,f:q.p.length,key:d.key+':'+q.id,rot:rnd()*6.28,d:rnd(),o:rnd(),lc:(q.t+' '+(q.r||[]).map(r=>r[3]).join(' ')).toLowerCase()}))});
+  });
+  [...Q].sort((a,b)=>a.o-b.o).forEach((q,i)=>q.o=i);
+  Q.sort((a,b)=>b.f-a.f||b.m-a.m);
+  const papers=SUBS.flatMap(k=>D[k].papers),ys=papers.map(p=>p.y).filter(Boolean),n=a=>Q.filter(a).length;
+  const N={total:Q.length,papers:papers.length,years:Math.min(...ys)+' to '+Math.max(...ys),once:n(q=>q.f===1),five:n(q=>q.f>=5),...Object.fromEntries(SUBS.map(k=>[k,D[k].q.length]))};
+  $$('[data-n]').forEach(e=>{const v=N[e.dataset.n];e.textContent=typeof v==='number'?fmt(v):v;});
+  chapters();render();
+  await document.fonts.ready;
+  layout();new ResizeObserver(layout).observe(cv);requestAnimationFrame(frame);
+}).catch(e=>{$('#count').innerHTML='Could not load the questions ('+esc(e.message)+'). Reload the page, or open the <a href="./">full explorer</a>.';});
+}
+</script>
+</body>
+</html>

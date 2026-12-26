@@ -10,6 +10,9 @@ Its data is built with `tools/build_1st_year.py`; `tools/make_offline_1st_year.p
 The same three 1st year subjects are also on one dark single-file page in the Mercury style: https://siyaramgadri1998-png.github.io/mbbs-pyq/mercury.html
 It is built from the analysis Markdown files with `tools/build_mercury.py` and `tools/mercury_template.html`.
 
+The same 2nd year questions are also told as a scroll story, with a filterable list below it: https://siyaramgadri1998-png.github.io/mbbs-pyq/scroll.html
+`scroll.html` reads its questions from `index.html`, so there is no second copy of the data to update.
+
 **3rd year** (Ophthalmology, FMT, PSM, ENT) is a separate site: https://siyaramgadri1998-png.github.io/mbbs-pyq/3rd-year/
 Its data is built from the analysis Markdown files with `tools/build_3rd_year.py`.
 
