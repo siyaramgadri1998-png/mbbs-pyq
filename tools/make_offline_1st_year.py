@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Pack 1st-year/ into one HTML file that works without internet.
+"""Pack 1st-year/ (or 3rd-year/) into one HTML file that works without internet.
 
   python3 tools/make_offline_1st_year.py 1st-Year-MBBS-PYQ.html
+  python3 tools/make_offline_1st_year.py 3rd-Year-MBBS-PYQ.html 3rd-year
 """
 import base64, re, sys
 from pathlib import Path
 
-SITE = Path(__file__).resolve().parent.parent / '1st-year'
+SITE = Path(__file__).resolve().parent.parent / (sys.argv[2] if len(sys.argv) > 2 else '1st-year')
 
 
 def uri(path, mime):
