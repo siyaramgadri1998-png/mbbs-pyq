@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1st Year MBBS PYQ Analysis</title>
+<meta name="description" content="Previous-year question analysis for 1st year MBBS: Anatomy, Physiology and Biochemistry, unit by unit, with how often each question came and in which papers.">
+<meta name="theme-color" content="#171721">
+<style>
+@font-face { font-family: 'Inter'; src: url(data:font/woff2;base64,{{FONT}}) format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* ============================================================
+   MERCURY TOKENS (from mercury.html)
+   ============================================================ */
+:root {
+  color-scheme: dark;
+  --mercury-primary: #5266EB;
+  --mercury-overlay: #9CB4E8;
+  --mercury-surface-dark: #171721;
+  --mercury-interactive-tertiary: #272735;
+  --mercury-text-inverse: #EDEDF3;
+  --mercury-text-tertiary: #C3C3CC;
+  --mercury-border-subtle: #EBEBEB;
+
+  --bg: var(--mercury-surface-dark);
+  --surface: var(--mercury-interactive-tertiary);
+  --text: var(--mercury-text-inverse);
+  --muted: var(--mercury-text-tertiary);
+  --border: var(--mercury-border-subtle);
+  --hairline: rgba(156, 180, 232, 0.3);
+  --tint: rgba(156, 180, 232, 0.2);
+  --accent: var(--mercury-primary);
+  --label: var(--mercury-overlay);
+  --heading-title-color: #F5F5F7;
+
+  --r-none: 0px;
+  --r-sm: 4px;
+  --r-md: 32px;
+  --r-lg: 40px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 152px; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Arcadia', 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--label); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.page { max-width: 960px; margin: 0 auto; padding: 0 32px 120px; }
+
+/* NAV */
+.nav {
+  position: sticky; top: 0; z-index: 3; height: 72px;
+  margin: 0 -32px; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: rgba(86, 86, 118, 0.1) 0px 0px 6px 0px;
+}
+.nav-left { display: flex; align-items: center; gap: 12px; }
+.nav-wordmark { font-size: 18px; font-weight: 480; color: var(--text); text-decoration: none; white-space: nowrap; }
+.nav-tag, .hero-tag {
+  font-size: 14px; font-weight: 420; border-radius: var(--r-lg);
+  padding: 0 16px; height: 32px; display: flex; align-items: center; white-space: nowrap;
+}
+.nav-tag { background: var(--tint); border: 1px solid var(--hairline); }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-link {
+  font-size: 16px; color: var(--text); text-decoration: none; padding: 0 20px;
+  border-radius: var(--r-lg); height: 40px; display: flex; align-items: center;
+  transition: color .15s, background .15s;
+}
+.nav-link:hover { color: var(--label); }
+.nav-link--active { background: var(--tint); }
+.nav-find { display: none; }
+
+/* HERO */
+.hero { position: relative; overflow: hidden; margin: 0 -32px; padding: 80px 32px 48px; }
+.hero::before, .hero::after { content: ''; position: absolute; pointer-events: none; }
+.hero::before {
+  top: -60px; right: -80px; width: 480px; height: 480px; filter: blur(60px);
+  background: radial-gradient(circle, rgba(82, 102, 235, .12) 0%, transparent 70%);
+}
+.hero::after {
+  bottom: -40px; left: -60px; width: 380px; height: 380px; filter: blur(80px);
+  background: radial-gradient(circle, rgba(156, 180, 232, .10) 0%, transparent 70%);
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-label { font-size: 14px; font-weight: 420; text-transform: uppercase; letter-spacing: .06px; color: var(--label); margin-bottom: 16px; }
+.hero-title { font-size: clamp(32px, 6vw, 49px); font-weight: 480; line-height: 1.1; text-wrap: balance; }
+.hero-title em {
+  font-style: normal; background: linear-gradient(135deg, #5266EB, #9CB4E8);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-subtitle { font-size: 21px; line-height: 1.6; color: var(--muted); max-width: 560px; margin-top: 20px; font-weight: 480; }
+.hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 28px; }
+.hero-tag { background: var(--surface); border: 1px solid var(--hairline); color: var(--muted); }
+
+/* FIND BAR */
+.find {
+  position: sticky; top: 72px; z-index: 2; margin: 0 -32px; padding: 12px 32px;
+  background: var(--bg); border-bottom: 1px solid var(--hairline);
+}
+.find-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.input {
+  flex: 1 1 240px; min-width: 0; height: 46px; padding: 0 20px; font-size: 16px; font-weight: 420;
+  background: transparent; border: 1px solid var(--hairline); border-radius: var(--r-md); outline: none;
+}
+.input::placeholder { color: var(--muted); opacity: 1; }
+.input:focus { border-color: var(--label); box-shadow: 0 0 0 2px rgba(82, 102, 235, .5); }
+.btn {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border: none; border-radius: var(--r-lg);
+  background: var(--tint); font-size: 16px; font-weight: 420; line-height: 1; white-space: nowrap; cursor: pointer;
+  transition: background .15s;
+}
+.btn:hover { background: rgba(156, 180, 232, 0.3); }
+.btn[aria-pressed=true] { background: var(--accent); }
+.seg { display: flex; gap: 4px; }
+.seg .btn { padding: 0 16px; }
+.find-status { font-size: 14px; color: var(--muted); }
+.find-status:not(:empty) { margin-top: 8px; }
+
+/* SECTIONS */
+.section { padding: 80px 0 0; margin-top: 64px; border-top: 1px solid var(--border); }
+.find + .section { border-top: none; margin-top: 0; padding-top: 64px; }
+.section-header { margin-bottom: 40px; }
+.section-label { font-size: 14px; font-weight: 420; letter-spacing: .06px; text-transform: uppercase; color: var(--label); margin-bottom: 8px; }
+.section-title { font-size: 42px; font-weight: 480; line-height: 1.15; color: var(--heading-title-color); }
+.section-desc { font-size: 16px; line-height: 1.6; color: var(--muted); margin-top: 12px; max-width: 560px; }
+.sub-title { font-size: 16px; font-weight: 480; margin: 40px 0 16px; }
+.sub-title span { font-size: 14px; font-weight: 420; color: var(--muted); margin-left: 12px; }
+
+/* CARDS (units, rankings, notes) */
+.component-card { background: var(--surface); border: 1px solid var(--hairline); margin-bottom: 12px; transition: border-color .2s; }
+.component-card:hover, .component-card[open] { border-color: var(--border); }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.component-card > summary { display: flex; align-items: center; gap: 24px; padding: 20px 24px; }
+.card-text { flex: 1; min-width: 0; display: grid; grid-template-columns: 96px 1fr 240px; gap: 4px 16px; align-items: baseline; }
+.type-meta { font-size: 12px; font-weight: 480; text-transform: uppercase; letter-spacing: .06px; color: var(--label); }
+.card-name { font-size: 21px; font-weight: 480; line-height: 25px; }
+.card-meta { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.weight { display: block; height: 4px; margin-top: 8px; border-radius: var(--r-sm); background: var(--tint); overflow: hidden; }
+.weight i { display: block; height: 100%; background: linear-gradient(90deg, #5266EB, #9CB4E8); }
+.chev { flex: none; width: 9px; height: 9px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .2s; }
+[open] > summary .chev { transform: rotate(-135deg); }
+.card-body { padding: 0 24px 24px; }
+.card-body > :first-child { margin-top: 0; }
+.unit-note { font-size: 14px; line-height: 1.6; color: var(--muted); max-width: 720px; margin-bottom: 12px; }
+.unit-note strong { color: var(--text); font-weight: 480; }
+.group .sub-title { margin-top: 24px; }
+
+/* QUESTION ROWS */
+.type-table { background: var(--bg); border: 1px solid var(--hairline); }
+.q + .q { border-top: 1px solid var(--hairline); }
+.q > summary { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 14px 16px; transition: background .15s; }
+.q > summary:hover { background: rgba(156, 180, 232, 0.08); }
+.q > summary:focus-visible { outline-offset: -2px; }
+.q-text { font-size: 16px; font-weight: 420; min-width: 0; overflow-wrap: break-word; }
+.freq {
+  position: relative; flex: none; min-width: 48px; padding: 4px 12px; text-align: center; border-radius: var(--r-lg);
+  font-size: 14px; font-weight: 480; line-height: 16px; background: var(--tint); font-variant-numeric: tabular-nums;
+}
+.freq i { font-style: normal; margin-left: 1px; }
+.freq-hot { background: var(--accent); color: #FFFFFF; }
+.papers { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 16px; }
+.papers li { font-size: 14px; line-height: 20px; color: var(--muted); padding: 4px 8px; border: 1px solid var(--hairline); border-radius: var(--r-sm); }
+.papers-none { font-size: 14px; color: var(--muted); padding: 0 16px 16px; }
+
+/* RANKINGS, TABLES, LISTS */
+.rank { list-style: none; counter-reset: r; background: var(--bg); border: 1px solid var(--hairline); }
+.rank li { counter-increment: r; display: flex; gap: 16px; align-items: flex-start; padding: 12px 16px; }
+.rank li + li { border-top: 1px solid var(--hairline); }
+.rank li::before { content: counter(r); flex: none; width: 24px; color: var(--label); font-weight: 480; font-variant-numeric: tabular-nums; }
+.rank-q { flex: 1; min-width: 0; }
+.rank-q small { display: block; font-size: 14px; color: var(--muted); }
+.scroll { overflow-x: auto; background: var(--bg); border: 1px solid var(--hairline); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+td:nth-child(n+3) { white-space: nowrap; }
+th, td { text-align: left; padding: 12px 16px; vertical-align: top; }
+th { font-size: 12px; font-weight: 480; text-transform: uppercase; color: var(--label); white-space: nowrap; }
+tbody tr { border-top: 1px solid var(--hairline); }
+.plain { padding-left: 20px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.plain li { margin-bottom: 8px; }
+
+/* FOOTER */
+.footer {
+  margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+}
+.footer-brand { font-size: 14px; font-weight: 420; color: var(--muted); }
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.footer-link { font-size: 14px; font-weight: 420; color: var(--muted); text-decoration: none; padding: 8px 0; }
+.footer-link:hover { color: var(--label); }
+
+@media (max-width: 768px) {
+  html { scroll-padding-top: 72px; }
+  .page { padding: 0 16px 80px; }
+  .nav { height: 56px; margin: 0 -16px; padding: 0 8px; }
+  .nav-left { display: none; }
+  .nav-links { width: 100%; justify-content: space-between; gap: 0; }
+  .nav-link { font-size: 14px; padding: 0 12px; }
+  .nav-find { display: flex; }
+  .hero { margin: 0 -16px; padding: 48px 16px 32px; }
+  .hero-subtitle { font-size: 18px; }
+  .find { position: static; margin: 0 -16px; padding: 12px 16px; }
+  .section { padding-top: 48px; margin-top: 48px; }
+  .find + .section { padding-top: 48px; }
+  .section-title { font-size: 32px; }
+  .component-card > summary { padding: 16px; gap: 16px; }
+  .card-text { grid-template-columns: 1fr; }
+  .card-name { font-size: 18px; }
+  .card-body { padding: 0 8px 8px; }
+  .card-body > .unit-note, .card-body > .sub-title, .group > .sub-title { padding: 0 8px; }
+  .q > summary, .rank li { padding: 12px; gap: 12px; }
+  .papers { padding: 0 12px 12px; }
+  .footer { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+
+  <nav class="nav" aria-label="Subjects">
+    <div class="nav-left">
+      <a class="nav-wordmark" href="#top">MBBS PYQ</a>
+      <span class="nav-tag">1st Year</span>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link" href="#anatomy">Anatomy</a>
+      <a class="nav-link" href="#physiology">Physiology</a>
+      <a class="nav-link" href="#biochemistry">Biochemistry</a>
+      <a class="nav-link nav-find" href="#find">Search</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <p class="hero-label">Made by @siyaram1998</p>
+      <h1 class="hero-title">1st Year MBBS <em>PYQ Analysis</em></h1>
+      <p class="hero-subtitle">Every question in Anatomy, Physiology and Biochemistry, unit by unit, with how often it came and in which papers.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">3 subjects</span>
+        <span class="hero-tag">{{NU}} units</span>
+        <span class="hero-tag">{{NQ}} questions</span>
+        <span class="hero-tag">{{NP}} papers</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="find" id="find">
+    <div class="find-row">
+      <input class="input" id="q" type="search" placeholder="Search a topic or paper" aria-label="Search a topic or paper" autocomplete="off">
+      <div class="seg" role="group" aria-label="Question type">
+        <button class="btn" type="button" data-type="" aria-pressed="true">All</button>
+        <button class="btn" type="button" data-type="la" aria-pressed="false">Long</button>
+        <button class="btn" type="button" data-type="sa" aria-pressed="false">Short</button>
+      </div>
+      <button class="btn" type="button" id="papers" aria-pressed="false">Show papers</button>
+    </div>
+    <p class="find-status" id="status" role="status"></p>
+  </div>
+
+{{SUBJECTS}}
+
+  <footer class="footer">
+    <span class="footer-brand">1st Year MBBS PYQ Analysis by @siyaram1998</span>
+    <div class="footer-links">
+      <a class="footer-link" href="#anatomy">Anatomy</a>
+      <a class="footer-link" href="#physiology">Physiology</a>
+      <a class="footer-link" href="#biochemistry">Biochemistry</a>
+      <a class="footer-link" href="#top">Back to top</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const norm = s => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[‘’]/g, "'").replace(/[–—]/g, '-');
+const input = document.getElementById('q'), status = document.getElementById('status'), papersBtn = document.getElementById('papers');
+const subjects = $$('.subject').map(el => ({
+  el, asides: $$('.aside', el),
+  units: $$('.unit', el).map(u => {
+    const name = norm(u.querySelector('.card-name').textContent);
+    return { el: u, notes: $$('.unit-note', u), groups: $$('.group', u).map(g => ({
+      el: g, type: g.dataset.t,
+      rows: $$('.q', g).map(r => ({ el: r, text: name + ' ' + norm([...r.querySelectorAll('.q-text, li')].map(x => x.textContent).join(' ')) }))
+    })) };
+  })
+}));
+let type = '', openBefore = null;
+
+function apply() {
+  const words = norm(input.value).split(/\s+/).filter(Boolean), searching = words.length > 0;
+  // remember which units were open, so clearing the search puts them back
+  if (searching && !openBefore) openBefore = new Set($$('.unit[open]'));
+  let total = 0;
+  for (const s of subjects) {
+    let inSubject = 0;
+    for (const u of s.units) {
+      let inUnit = 0;
+      for (const g of u.groups) {
+        let n = 0;
+        for (const r of g.rows) {
+          const ok = (!type || g.type === type) && words.every(w => r.text.includes(w));
+          r.el.hidden = !ok;
+          n += ok;
+        }
+        g.el.hidden = !n;
+        inUnit += n;
+      }
+      u.notes.forEach(n => n.hidden = searching);
+      u.el.hidden = !inUnit;
+      if (searching) u.el.open = inUnit > 0;
+      else if (openBefore) u.el.open = openBefore.has(u.el);
+      inSubject += inUnit;
+    }
+    s.asides.forEach(a => a.hidden = searching);
+    s.el.hidden = !inSubject;
+    total += inSubject;
+  }
+  if (!searching) openBefore = null;
+  const kind = type === 'la' ? 'long answer ' : type === 'sa' ? 'short answer ' : '';
+  status.textContent = !searching && !type ? '' :
+    total ? `${total.toLocaleString('en-IN')} ${kind}question${total === 1 ? '' : 's'}` :
+    'No question matches. Try a shorter word, or choose All.';
+}
+let timer;
+input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(apply, 120); });
+$$('[data-type]').forEach(b => b.addEventListener('click', () => {
+  type = b.dataset.type;
+  $$('[data-type]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  apply();
+}));
+papersBtn.addEventListener('click', () => {
+  const on = papersBtn.getAttribute('aria-pressed') !== 'true';
+  papersBtn.setAttribute('aria-pressed', on);
+  $$('.q').forEach(q => q.open = on);
+});
+// a subject hidden by the search comes back when its link is used
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+  const t = document.querySelector(a.getAttribute('href'));
+  if (t.hidden) { input.value = ''; apply(); }
+  if (t.id === 'find') setTimeout(() => input.focus({ preventScroll: true }));
+}));
+
+const links = $$('.nav-link:not(.nav-find)');
+const mark = () => {
+  let cur = '';
+  for (const s of subjects) if (!s.el.hidden && s.el.getBoundingClientRect().top < 240) cur = s.el.id;
+  links.forEach(a => {
+    const on = a.getAttribute('href') === '#' + cur;
+    a.classList.toggle('nav-link--active', on);
+    on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  });
+};
+addEventListener('scroll', mark, { passive: true });
+mark();
+apply();
+</script>
+</body>
+</html>
