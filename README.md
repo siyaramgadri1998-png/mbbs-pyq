@@ -5,7 +5,7 @@ Interactive previous-year-question (PYQ) explorer for 2nd Year MBBS: **Pharmacol
 Live site: https://siyaramgadri1998-png.github.io/mbbs-pyq/
 
 **1st year** (Anatomy, Physiology, Biochemistry) is a separate site: https://siyaramgadri1998-png.github.io/mbbs-pyq/1st-year/
-Its data is built with `tools/build_1st_year.py`; `tools/make_offline_1st_year.py` packs it into one offline HTML file.
+Its data is built with `tools/build_1st_year.py`; `tools/make_offline_1st_year.py` packs it into one offline HTML file and `tools/make_art_1st_year.py` draws its subject backgrounds.
 
 **3rd year** (Ophthalmology, FMT, PSM, ENT) is a separate site: https://siyaramgadri1998-png.github.io/mbbs-pyq/3rd-year/
 Its data is built from the analysis Markdown files with `tools/build_3rd_year.py`.

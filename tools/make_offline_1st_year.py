@@ -22,7 +22,7 @@ html = html.replace('href="icons/icon-192.png"', f'href="{uri("icons/icon-192.pn
 html = html.replace('<button class="inst" id="inst">', '<button class="inst" id="inst" hidden>')
 html = html.replace("inst.hidden=false;", '')
 html = html.replace("if('serviceWorker' in navigator&&location.protocol!=='file:') navigator.serviceWorker.register('sw.js').catch(()=>{});\n", '')
-left = re.findall(r'(?:src|href)="(?!data:|#)[^"]*"|url\((?!data:)[^)]*\)|sw\.js', html)
+left = re.findall(r'(?:src|href)="(?!data:|#)[^"]*"|url\((?!"?data:)[^)]{0,80}|sw\.js', html)
 if left:
     raise SystemExit(f'still points outside the file: {left}')
 Path(sys.argv[1]).write_text(html, encoding='utf-8')
