@@ -1,7 +1,7 @@
 /* Offline support. Pages come from the network first, so a new version shows up
    as soon as there is internet; the saved copy is used when offline or slow. */
-const CACHE = 'pyq3-v1';
-const FILES = ['./', 'manifest.webmanifest', 'fonts/inter.woff2', 'fonts/source-serif-4.woff2',
+const CACHE = 'pyq3-v2';
+const FILES = ['./', 'manifest.webmanifest', 'fonts/inter.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

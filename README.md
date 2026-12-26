@@ -11,7 +11,7 @@ The same three 1st year subjects are also on one dark single-file page in the Me
 It is built from the analysis Markdown files with `tools/build_mercury.py` and `tools/mercury_template.html`.
 
 **3rd year** (Ophthalmology, FMT, PSM, ENT) is a separate site: https://siyaramgadri1998-png.github.io/mbbs-pyq/3rd-year/
-Its data is built from the analysis Markdown files with `tools/build_3rd_year.py`.
+Its data is built from the analysis Markdown files with `tools/build_3rd_year.py`; `tools/make_art_3rd_year.py` draws its subject backgrounds and `tools/make_offline_1st_year.py FILE 3rd-year` packs it into one offline HTML file.
 
 For every question you can see its subject and chapter, which papers it came in (University, GMERS, Zydus and others) and how many times it was repeated.
 
