@@ -109,6 +109,8 @@ h2{font:700 22px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 6px;letter-spacin
 .lg{display:flex;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin:10px 0 4px}
 .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .more{margin-top:10px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 16px;height:44px;font-weight:600}
+.story{display:inline-flex;align-items:center;min-height:48px;margin-top:18px;padding:0 20px;border-radius:99px;background:var(--a);color:light-dark(#fff,#0e1018);font-weight:600;text-decoration:none}
+.story:hover{text-decoration:underline;text-underline-offset:3px}
 .more:hover{border-color:var(--a);color:var(--a)}
 /* compact top list */
 .tl{list-style:none;margin:0;padding:0}
@@ -472,7 +474,7 @@ function vOverview(d){
   const mr=mk.map(x=>'<div class="mr"><b>'+x.m+' marks</b><span class="cb"><i class="bu" style="width:'+(x.u/mmax*100).toFixed(2)+'%"></i><i class="bc" style="width:'+((x.o-x.u)/mmax*100).toFixed(2)+'%"></i></span><span class="v">'+x.o+' asked · '+x.n+' distinct</span></div>').join('');
   const y0=d.years[0],y1=d.years[d.years.length-1];
   return '<h1>'+esc(d.name)+' previous-year questions</h1>'+
-  '<p class="lede">Most repeated: <b>'+esc(best.t)+'</b> ('+best.m+' marks), asked in '+best.f+' of '+N+' papers'+(ties>1?'; '+(ties-1)+' more '+(ties===2?'question ties':'questions tie')+' at '+best.f:'')+'.</p>'+
+  '<p class="lede">Most repeated: <b>'+esc(best.t)+'</b> ('+best.m+' marks), asked in '+best.f+' of '+N+' papers'+(ties>1?'; '+(ties-1)+' more '+(ties===2?'question ties':'questions tie')+' at '+best.f:'')+'.</p><a class="story" href="scroll.html">See what repeats, as a scroll story</a>'+
   '<div class="figs"><div class="fig"><b>'+N+'</b><span>Papers</span><small>'+d.U+' university · '+(N-d.U)+' college</small></div>'+
   '<div class="fig"><b>'+d.q.length+'</b><span>Distinct questions</span><small>across '+d.chapters.length+' chapters</small></div>'+
   '<div class="fig"><b>'+occ+'</b><span>Times asked</span><small>all papers added up</small></div>'+
