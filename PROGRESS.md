@@ -14,5 +14,5 @@ Plan and state of the 3D site. If the session stops, read this file and carry on
 - [x] 1. Data: 2,994 questions, 10 subjects, all match the original pages (DATA_REPORT.md)
 - [x] 2. Pictures: 318 chapters and every topic asked 3 or more times; credits page
 - [x] 3. 3D site
-- [x] 4. Builds: `dist/offline/PYQ-3D.html` (all years), one file for each year beside it, and `dist/online/`
+- [x] 4. Builds: `dist/offline/PYQ-3D.html` (all years), one file for each year beside it, `dist/online/`, and one website for each year: `dist/1st-year/`, `dist/2nd-year/`, `dist/3rd-year/`
 - [x] 5. Tests and screenshots, phone and desktop, dark, light and Lite mode

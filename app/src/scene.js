@@ -52,7 +52,7 @@ export function newScene() {
 /* Show a view: {scene, target:[x,y,z], box:[w,h] that must fit, yaw, pitch, limits, tick(ms), hit(ray), tap(id, point), hover(id), labels, idle, turn(yaw)} */
 export function show(el, v, { quick } = {}) {
   hide(); host = el; view = v; still = matchMedia('(prefers-reduced-motion: reduce)').matches; el.prepend(canvas);
-  v.layer = document.createElement('div'); v.layer.className = 'labels'; canvas.after(v.layer); (v.labels || []).forEach(l => v.layer.append(l.el));
+  v.layer = document.createElement('div'); v.layer.className = 'labels'; canvas.after(v.layer); v.layer.addEventListener('pointerdown', down); (v.labels || []).forEach(l => v.layer.append(l.el));
   Object.assign(pose, home(v)); trip = null; spin = 0; frames = []; v.t0 = performance.now(); ro.observe(el); size();
   if (still || quick) v.t0 -= 5000; else { const to = { ...pose }; pose.zoom = 1.55; pose.pitch += .18; pose.yaw += .35; fly(to, 680); }
   idleFrom = performance.now(); seen = true; wake();
@@ -116,7 +116,7 @@ function pick(e, near) {     // for fingers also look a little around the point
   return null;
 }
 function input() {
-  canvas.addEventListener('pointerdown', e => { if (!view || e.button) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: false }; spin = 0; idleFrom = performance.now(); });
+  canvas.addEventListener('pointerdown', down);
   addEventListener('pointermove', e => {
     if (!view) return;
     if (!drag) { if (e.pointerType === 'mouse' && e.target === canvas && view.hover) { const id = pick(e); canvas.style.cursor = id == null ? 'grab' : 'pointer'; if (id !== view.over) { view.over = id; view.hover(id); wake(); } } return; }
@@ -127,9 +127,11 @@ function input() {
     spin = clamp(dx * k / dt, -.006, .006); drag.x = e.clientX; drag.y = e.clientY; drag.mt = performance.now(); wake();
   });
   const end = e => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; if (performance.now() - (d.mt || 0) > 60 || still) spin = 0;
-    if (e.type === 'pointerup' && !d.moved && view) { const id = pick(e, e.pointerType !== 'mouse'); if (id != null) view.tap?.(id); } wake(); };
+    if (e.type === 'pointerup' && !d.moved && !d.label && view) { const id = pick(e, e.pointerType !== 'mouse'); if (id != null) view.tap?.(id); } wake(); };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
 }
+// Also heard from the labels over the picture, so that a finger that starts on a name turns the scene too.
+function down(e) { if (!view || e.button) return; drag = { label: e.target !== canvas, id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: false }; spin = 0; idleFrom = performance.now(); }
 /** Where a 3D point is on the screen now (used by the tests). */
 export const toScreen = p => { const b = canvas.getBoundingClientRect(), v = (p.isObject3D ? p.getWorldPosition(V3(0, 0, 0)) : p.clone()).project(cam); return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; };
 
@@ -163,7 +165,7 @@ export function homeScene({ years, focus, onYear, onSubject }) {
     scene, labels, target: [0, 0, 0], box: [4.4, 8], pitch: .35, yaw: 0, limits: { pitch: [.05, .6] }, idle: true, plats, sense: 1,
     resize(asp) {
       const tall = asp < 1.15; plats.forEach((p, i) => p.g.position.set(tall ? 0 : (i - 1) * 4.7, tall ? (1 - i) * 3.3 : (i === 1 ? .1 : -.1), 0));
-      const f = focus && plats.find(p => p.y.no === focus); v.box = f ? [4.5, 3.4] : tall ? [4.2, 9.9] : [14.4, 4.4]; v.target = f ? [f.g.position.x, f.g.position.y + .2, 0] : [0, tall ? -.2 : .15, 0]; if (!trip) Object.assign(pose, home(v), { yaw: pose.yaw }); else Object.assign(trip.to, home(v)); labels.forEach(l => l.off = f && !f.objs.some(o => o.hold === l.at) && l.at !== f.g);
+      const f = focus && plats.find(p => p.y.no === focus); v.box = f ? [4.5, 3.4] : tall ? [4.2, 10.7] : [14.4, 4.4]; v.target = f ? [f.g.position.x, f.g.position.y + .2, 0] : [0, tall ? .05 : .15, 0]; if (!trip) Object.assign(pose, home(v), { yaw: pose.yaw }); else Object.assign(trip.to, home(v)); labels.forEach(l => l.off = f && !f.objs.some(o => o.hold === l.at) && l.at !== f.g);
     },
     turn(yaw) { plats.forEach(p => p.top.rotation.y = -yaw); },
     tick(t, now) {
