@@ -65,6 +65,8 @@ const jobs = {
     // ticks of the other years, kept in the same browser by the full file, stay
     await p.evaluate(id => { const o = JSON.parse(localStorage.pyq3d); o.done = [id]; localStorage.pyq3d = JSON.stringify(o); }, alien); await p.reload(); await p.waitForFunction(() => globalThis.PYQ); await goto(p, '#/c/' + mine[0].chapters[0].id); await p.locator('.topic > button').first().click(); await p.locator('.topic [data-act=done]').first().click();
     const kept = await p.evaluate(() => JSON.parse(localStorage.pyq3d).done); assert.equal(kept.length, 2); assert.ok(kept.includes(alien)); await goto(p, '#/saved'); assert.match(await text(p, '.two h2'), /^1 question done/); await tidy(p, 'saved'); await p.context().close();
+    // the iPhone file preview runs no scripts: there the loading screen says where to go
+    const c = await browser.newContext({ viewport: { width: 320, height: 640 }, javaScriptEnabled: false, offline: true }), n = await c.newPage(); await n.goto(url); await n.waitForTimeout(5600); assert.equal(await n.getAttribute('.stuck a', 'href'), `https://siyaramgadri1998-png.github.io/mbbs-pyq/dist/online/#/y/${i + 1}`); assert.equal(await n.evaluate(() => getComputedStyle(document.querySelector('.stuck')).opacity), '1'); await shot(n, `year${i + 1}-stuck`); await c.close();
   }])),
   ...Object.fromEntries([0, 1, 2, 3].map(k => [`subjects ${k + 1}/4: towers and chapters`, async () => {
     const p = await open(FILE, { theme: k % 2 ? 'light' : 'dark' });

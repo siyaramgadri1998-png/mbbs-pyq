@@ -23,10 +23,11 @@ const css = src => text('src/style.css').replace('/*FONTS*/', FONTS.map(([n, f, 
 const page = (o, d = data, p = pics) => text('src/index.html').replace('<!--HEAD-->', () => o.head).replace('<!--DATA-->', () => json(d)).replace('<!--PICS-->', () => json(p)).replace('<!--APP-->', () => o.app).replace('<!--IMAGES-->', () => o.images);
 const out = here('../dist/'); rmSync(out, { recursive: true, force: true }); mkdirSync(new URL('offline/', out), { recursive: true }); mkdirSync(new URL('online/pics/', out), { recursive: true });
 
+const SITE = 'siyaramgadri1998-png.github.io/mbbs-pyq/dist/online/';
 const single = (d, p) => page({
   head: `<link rel="icon" href="data:image/png;base64,${b64('icons/icon-192.png')}"><style>${css(f => `data:font/woff2;base64,${b64(`../fonts/${f}.woff2`)}`)}</style>`, app: `<script>${js}</script>`,
   images: [...Object.keys(p.files).map(k => `<script type="text/plain" id="p-${k}">${b64(`pictures/webp/${k}.webp`)}</script>`), ...Object.keys(p.drawings).map(k => `<script type="text/plain" id="p-d-${k}">${svg[k]}</script>`)].join('\n'),
-}, d, p);
+}, d, p).replace('<!--STUCK-->', `<p class="stuck">Stuck here? The iPhone file preview cannot run this page. Open it in Safari:<br><a href="https://${SITE}${d.years.length === 1 ? '#/y/' + d.years[0].id : ''}">${SITE}</a></p>`);
 const mb = {}, putFile = (name, s) => { mb[name] = Buffer.byteLength(s) / 1e6; if (mb[name] >= 25) throw Error(`${name} is ${mb[name]} MB, the limit is 25 MB`); writeFileSync(new URL('offline/' + name, out), s); };
 putFile('PYQ-3D.html', single(data, pics));
 const pick = (o, keys) => Object.fromEntries(Object.entries(o).filter(([k]) => keys.has(k)));
@@ -38,7 +39,7 @@ for (const y of data.years) {      // one year alone, with only the pictures it 
 
 const on = new URL('online/', out), put = (n, s) => writeFileSync(new URL(n, on), s);
 const sheet = css(f => `fonts/${f}.woff2`), v = hash(js + sheet);
-const index = page({ head: `<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="style.css?v=${v}">`, app: `<script src="app.js?v=${v}"></script>`, images: '' }).replace('<html ', '<html data-online ');
+const index = page({ head: `<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="style.css?v=${v}">`, app: `<script src="app.js?v=${v}"></script>`, images: '' }).replace('<html ', '<html data-online ').replace('<!--STUCK-->', '');
 put('index.html', index); put('app.js', js); put('style.css', sheet);
 mkdirSync(new URL('fonts/', on)); for (const [, f] of FONTS) cpSync(here(`../fonts/${f}.woff2`), new URL(`fonts/${f}.woff2`, on)); cpSync(here('../fonts/LICENSE.txt'), new URL('fonts/LICENSE.txt', on));
 cpSync(here('icons/'), new URL('icons/', on), { recursive: true });

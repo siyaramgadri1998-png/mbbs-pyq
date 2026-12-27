@@ -25,6 +25,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 /* loading screen: focusing the microscope */
 #load{position:fixed;inset:0;z-index:99;background:#1B0F24;color:#FFF3E4;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;transition:opacity .28s,visibility .28s}
 #load b{font-size:26px;font-weight:800;font-stretch:118%;margin-top:18px}#load span{color:#FFB020;font-size:16px}
+/* seen only when the app never starts, as in the iPhone file preview, which runs no scripts */
+#load .stuck{max-width:300px;margin-top:20px;font-size:16px;line-height:1.5;animation:stuck .3s 5s both}#load a{color:#FF9DBB;overflow-wrap:anywhere}@keyframes stuck{from{opacity:0}}
 #load.done{opacity:0;visibility:hidden}
 .scope{width:168px;height:168px;border-radius:50%;overflow:hidden;border:7px solid #0E0714;box-shadow:0 0 0 2px #523865,0 0 60px rgba(255,92,138,.35),inset 0 0 40px #000;background:#FFDDE4}
 .scope svg{width:100%;height:100%;animation:focus .65s ease-out both}
