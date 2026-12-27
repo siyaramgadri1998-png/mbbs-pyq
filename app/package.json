@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "MBBS PYQ by @Siyaram1998: source of dist/offline and dist/online",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/data.test.mjs && node test/site.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}

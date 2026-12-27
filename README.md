@@ -22,6 +22,9 @@ Its data is built from the analysis Markdown files with `tools/build_3rd_year.py
 The same 3rd year questions also have a scroll-driven site, where a lamp lights each subject: https://siyaramgadri1998-png.github.io/mbbs-pyq/3rd-year-scroll/
 `tools/make_scroll_3rd_year.py` builds it from `3rd-year/index.html` and `tools/scroll_3rd_year.html`, so run it again after the 3rd year page changes.
 
+**All ten subjects in 3D**: `dist/online/` is a website folder that works on any static host, and `dist/offline/PYQ-3D.html` is the same site as one file that opens on a phone without internet. The three `dist/offline/…-Year-MBBS-PYQ-by-Siyaram1998.html` files hold one year each.
+The code is in `app/`: `npm install && npm run build` makes both builds from `app/data.json`, and `npm test` checks the numbers and opens both builds in a browser. `app/extract.mjs` makes `data.json` from the pages above, so run it again after they change. Picture credits are inside the site.
+
 For every question you can see its subject and chapter, which papers it came in (University, GMERS, Zydus and others) and how many times it was repeated.
 
 - **Overview**: most-asked chapters, top 10 questions, marks pattern
