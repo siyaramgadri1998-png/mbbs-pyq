@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kharcha</title>
+<style>
+:root{--ink:#17241f;--soft:#56655f;--line:#dbe3de;--bg:#f1f5f2;--card:#fff;--brand:#0b4f41;--bar:#2a8a72;--track:#dfe8e3;--gold:#f4b740;--over:#b3261e;--onbrand:#cfe3db}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Noto Sans Devanagari",sans-serif}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:88px}
+h1,h2,p{margin:0}
+h2{font-size:1rem;font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+.hero{background:var(--brand);color:#fff;padding:20px 20px 24px}
+.hero p:not(.big){color:var(--onbrand)}
+.hero h1{font-size:1rem;font-weight:500}
+.big{font-size:3.25rem;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:2px 0 4px}
+.hero .cta{margin-top:14px;background:var(--gold);color:var(--ink);font-weight:700;padding:11px 18px;border-radius:10px}
+section{padding:20px 20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.soft{color:var(--soft);font-size:.875rem}
+.over{color:var(--over);font-weight:600}
+.meter{height:8px;border-radius:4px;background:var(--track);overflow:hidden;margin:8px 0 6px}
+.meter i{display:block;height:100%;background:var(--bar);border-radius:4px}
+.meter.full i{background:var(--over)}
+.meters>div+div{margin-top:18px}
+.bars{display:flex;gap:2px;height:132px;margin-top:12px}
+.bars button{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-radius:6px}
+.bars i{display:block;width:100%;max-width:26px;background:var(--bar);border-radius:4px 4px 0 0;opacity:1}
+.bars.picked i{opacity:.35}
+.bars button[aria-pressed=true] i{opacity:1}
+.bars span{border-top:1px solid var(--line);width:100%;text-align:center;font-size:.75rem;color:var(--soft);padding-top:4px;height:24px;white-space:nowrap}
+.bars button[aria-pressed=true] span{color:var(--ink);font-weight:700}
+.list{list-style:none;margin:8px 0 0;padding:0}
+.list button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--line)}
+.list li:last-child button{border-bottom:0}
+.list .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.emo{font-size:1.375rem;width:28px;text-align:center}
+.cat+.cat{margin-top:14px}
+.empty{padding:20px 0;color:var(--soft)}
+.seg{display:flex;background:var(--track);border-radius:10px;padding:3px}
+.seg button{flex:1;padding:9px;border-radius:8px;font-weight:600;color:var(--soft)}
+.seg [aria-pressed=true]{background:var(--card);color:var(--ink)}
+.step{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.step button{width:48px;height:48px;font-size:1.5rem;border-radius:10px}
+.step button:disabled{opacity:.25}
+label{display:block;font-weight:600}
+input{width:100%;margin-top:6px;padding:12px;border:1px solid #8fa098;border-radius:10px;background:var(--card)}
+.field{margin-top:16px}
+.btn{display:block;width:100%;padding:14px;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;text-align:center;margin-top:16px}
+.btn.alt{background:none;color:var(--brand);border:1px solid var(--brand);margin-top:10px}
+.btn.del{background:none;color:var(--over);margin-top:4px}
+.btn:disabled{background:var(--track);color:var(--soft)}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line)}
+nav button{flex:1;padding:8px 2px 9px;font-size:.8125rem;color:var(--soft)}
+nav svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current]{color:var(--brand);font-weight:700}
+#fab{position:fixed;right:18px;bottom:84px;background:var(--gold);color:var(--ink);font-weight:700;padding:14px 20px;border-radius:14px;box-shadow:0 3px 10px #17241f40}
+dialog{border:0;padding:20px;width:100%;max-width:560px;max-height:94%;margin:auto auto 0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);overflow-y:auto}
+dialog::backdrop{background:#0b1f1a99}
+#amt{font-size:2rem;font-weight:700;padding:8px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{padding:9px 12px;border:1px solid var(--line);border-radius:10px}
+.chips [aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.calc{display:flex;flex-direction:column;min-height:100%;padding-bottom:16px}
+.screen{flex:1;display:flex;flex-direction:column;justify-content:flex-end;text-align:right;min-height:110px;overflow-wrap:anywhere}
+.screen .ex{font-size:1.5rem;color:var(--soft)}
+.screen output{font-size:2.75rem;font-weight:700;line-height:1.2}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.keys button{min-height:58px;font-size:1.5rem;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.keys .op{background:var(--track)}
+.keys .eq{background:var(--gold);border-color:var(--gold)}
+.keys button:active{filter:brightness(.92)}
+#toast{position:fixed;left:16px;right:16px;bottom:148px;background:var(--ink);color:#fff;padding:14px 16px;border-radius:12px;display:flex;justify-content:space-between;gap:16px;z-index:9}
+#toast button{color:var(--gold);font-weight:700}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<button id="fab">+ खर्चा लिखो</button>
+<nav id="nav">
+  <button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>आज</button>
+  <button data-tab="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>हिसाब</button>
+  <button data-tab="limit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-6"/></svg>लिमिट</button>
+  <button data-tab="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M15 12h.01M9 16h.01M15 16h.01"/></svg>कैलकुलेटर</button>
+</nav>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <form id="form" novalidate>
+    <h2 id="sheetTitle"></h2>
+    <div class="field"><label for="amt">कितने रुपये?</label><input id="amt" inputmode="decimal" autocomplete="off" placeholder="₹ 0"></div>
+    <p id="amtErr" class="over" role="alert" hidden>सही रकम लिखो, जैसे 120 या 45.50</p>
+    <div class="field"><label id="catLabel">किस चीज़ में?</label><div class="chips" id="cats" role="group" aria-labelledby="catLabel"></div></div>
+    <div class="field"><label for="note">क्या लिया? (चाहो तो)</label><input id="note" maxlength="80" autocomplete="off" placeholder="जैसे: दोस्तों के साथ चाय"></div>
+    <div class="field"><label for="date">किस दिन?</label><input id="date" type="date" required></div>
+    <button class="btn">सेव करो</button>
+    <button type="button" class="btn del" id="del">यह खर्चा हटाओ</button>
+    <button type="button" class="btn alt" id="cancel">बंद करो</button>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="logic.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const DAYS = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+const MONTHS = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
+const KIND = { week: 'हफ्ता', month: 'महीना' };
+const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const rs = p => (p < 0 ? '−' : '') + '₹' + (Math.abs(p) / 100).toLocaleString('en-IN', { minimumFractionDigits: p % 100 ? 2 : 0, maximumFractionDigits: 2 });
+const today = () => toKey(new Date());
+const dayName = k => { const d = toDate(k); return `${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+
+let state = { limits: { week: 0, month: 0 }, entries: [] };
+let unreadable = false; // the saved file could not be read: never write over it
+let tab = 'home', view = { kind: 'week', shift: 0, day: null }, expr = '', editing = null, cat = 'food';
+
+try {
+  const saved = Store.load();
+  if (saved) state = JSON.parse(saved);
+} catch (e) { unreadable = true; }
+
+// Nothing changes on screen unless it reached the disk.
+function commit(next) {
+  if (unreadable) { toast('पुराना डाटा पढ़ा नहीं जा रहा। लिमिट वाले पेज से बैकअप वापस लाओ।'); return false; }
+  if (!Store.save(JSON.stringify(next))) { toast('सेव नहीं हुआ। फ़ोन की स्टोरेज भरी तो नहीं है?'); return false; }
+  state = next;
+  render();
+  return true;
+}
+
+let toastTimer;
+function toast(text, action, fn) {
+  const t = $('#toast');
+  t.innerHTML = `<span>${esc(text)}</span>`;
+  if (action) {
+    const b = document.createElement('button');
+    b.textContent = action;
+    b.onclick = () => { t.hidden = true; fn(); };
+    t.append(b);
+  }
+  ($('#sheet').open ? $('#sheet') : document.body).append(t); // an open dialog covers everything outside it
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 6000);
+}
+
+const listHTML = entries => `<ul class="list">${[...entries].sort((a, b) => b.id - a.id).map(e =>
+  `<li><button data-edit="${e.id}"><span class="emo" aria-hidden="true">${CATS[e.cat][0]}</span><span class="t">${esc(e.note || CATS[e.cat][1])}${e.note ? `<br><span class="soft">${CATS[e.cat][1]}</span>` : ''}</span><b class="num">${rs(e.amt)}</b></button></li>`).join('')}</ul>`;
+
+function meterHTML(title, kind, days) {
+  const spent = sum(inDays(state.entries, days)), limit = state.limits[kind], left = limit - spent;
+  const head = `<div class="row"><h2>${title}</h2><b class="num">${rs(spent)}</b></div>`;
+  if (!limit) return `<div>${head}<p class="soft">लिमिट सेट नहीं है</p></div>`;
+  return `<div>${head}<div class="meter${left < 0 ? ' full' : ''}"><i style="width:${Math.min(100, spent / limit * 100)}%"></i></div>
+    <div class="row soft num"><span>लिमिट ${rs(limit)}</span>${left < 0 ? `<span class="over">${rs(-left)} ज़्यादा</span>` : `<span>${rs(left)} बचे</span>`}</div></div>`;
+}
+
+const pages = {
+  home() {
+    const t = today(), mine = inDays(state.entries, [t]), spent = sum(mine), share = todayShare(state, t);
+    const left = share - spent;
+    const hero = share === null
+      ? `<h1>आज का खर्चा</h1><p class="big num">${rs(spent)}</p><p>लिमिट सेट करो, ऐप बताएगी कि रोज़ कितना खर्च करना है।</p><button class="cta" data-tab="limit">लिमिट सेट करो</button>`
+      : left >= 0
+        ? `<h1>आज और इतना खर्च कर सकते हो</h1><p class="big num">${rs(left)}</p><p class="num">आज की लिमिट ${rs(share)}, खर्च हुए ${rs(spent)}</p>`
+        : `<h1>आज लिमिट से ज़्यादा खर्च हुआ</h1><p class="big num">${rs(-left)}</p><p class="num">आज की लिमिट ${rs(share)}, खर्च हुए ${rs(spent)}</p>`;
+    return `<div class="hero"><p>${dayName(t)}</p>${hero}</div>
+      <section><div class="card meters">${meterHTML('इस हफ्ते', 'week', periodDays('week', t))}${meterHTML('इस महीने', 'month', periodDays('month', t))}</div></section>
+      <section><div class="row"><h2>आज के खर्चे</h2><span class="soft num">${mine.length || ''}</span></div>
+      ${mine.length ? listHTML(mine) : '<p class="empty">आज अभी कुछ नहीं लिखा।</p>'}</section>`;
+  },
+
+  report() {
+    const { kind, shift } = view, days = periodDays(kind, today(), shift), all = inDays(state.entries, days);
+    const perDay = days.map(d => sum(all.filter(e => e.date === d))), max = Math.max(...perDay);
+    const a = toDate(days[0]), b = toDate(days[6]);
+    const title = kind === 'month' ? `${MONTHS[a.getMonth()]} ${a.getFullYear()}`
+      : `${a.getDate()} ${MONTHS[a.getMonth()]} – ${b.getDate()} ${MONTHS[b.getMonth()]}`;
+    const past = days.filter(d => d <= today()).length;
+    const bars = days.map((d, i) => {
+      const n = i + 1, label = kind === 'week' ? DAYS[toDate(d).getDay()] : (n === 1 || n % 5 === 0) ? n : '';
+      return `<button data-day="${d}" aria-pressed="${view.day === d}" aria-label="${dayName(d)}: ${rs(perDay[i])}"><i style="height:${max ? perDay[i] / max * 100 : 0}px"></i><span>${label}</span></button>`;
+    }).join('');
+    const cats = Object.keys(CATS).map(c => [c, sum(all.filter(e => e.cat === c))]).filter(c => c[1]).sort((x, y) => y[1] - x[1]);
+    const total = sum(all), shown = view.day ? days.filter(d => d === view.day) : [...days].reverse();
+    return `<section><div class="seg">${Object.keys(KIND).map(k => `<button data-kind="${k}" aria-pressed="${k === kind}">${KIND[k]}</button>`).join('')}</div>
+      <div class="step"><button data-shift="-1" aria-label="पिछला ${KIND[kind]}">‹</button><h2>${title}</h2><button data-shift="1" aria-label="अगला ${KIND[kind]}"${shift >= 0 ? ' disabled' : ''}>›</button></div></section>
+      <section><div class="card">${meterHTML('कुल खर्चा', kind, days)}
+        <p class="soft num">रोज़ का औसत ${rs(Math.round(total / past / 100) * 100)}</p>
+        <div class="bars${view.day ? ' picked' : ''}">${bars}</div>
+        <p class="soft num">${view.day ? `${dayName(view.day)}: ${rs(sum(all.filter(e => e.date === view.day)))}` : 'किसी दिन को दबाओ, सिर्फ़ उस दिन के खर्चे दिखेंगे'}</p></div></section>
+      ${cats.length ? `<section><h2>किस चीज़ में कितना</h2><div class="card" style="margin-top:8px">${cats.map(([c, amt]) =>
+        `<div class="cat"><div class="row"><span><span aria-hidden="true">${CATS[c][0]}</span> ${CATS[c][1]}</span><span class="num"><b>${rs(amt)}</b> <span class="soft">${Math.round(amt / total * 100)}%</span></span></div><div class="meter"><i style="width:${amt / cats[0][1] * 100}%"></i></div></div>`).join('')}</div></section>` : ''}
+      ${shown.map(d => [d, all.filter(e => e.date === d)]).filter(x => x[1].length).map(([d, es]) =>
+        `<section><div class="row"><h2>${dayName(d)}</h2><span class="soft num">${rs(sum(es))}</span></div>${listHTML(es)}</section>`).join('')
+        || '<section><p class="empty">यहाँ कोई खर्चा नहीं लिखा है।</p></section>'}`;
+  },
+
+  limit() {
+    const field = (k, text) => `<div class="field"><label for="lim-${k}">${text}</label><input id="lim-${k}" data-lim="${k}" inputmode="decimal" autocomplete="off" placeholder="₹ 0" value="${state.limits[k] ? state.limits[k] / 100 : ''}"><p class="soft num" id="per-${k}"></p></div>`;
+    return `<section><h2>खर्चे की लिमिट</h2><div class="card" style="margin-top:8px">
+      <p class="soft">एक दिन ज़्यादा खर्च हुआ तो बाकी दिनों की लिमिट अपने आप कम हो जाएगी, कम हुआ तो बढ़ जाएगी।</p>
+      ${field('week', 'एक हफ्ते में (सोम से रवि)')}${field('month', 'एक महीने में')}
+      <button class="btn" id="saveLimits">लिमिट सेव करो</button></div></section>
+      <section><h2>डाटा और बैकअप</h2><div class="card" style="margin-top:8px">
+      <p>${state.entries.length} खर्चे इस फ़ोन में सेव हैं।</p>
+      <p class="soft">नया फ़ोन लेने से पहले बैकअप फ़ाइल Google Drive में रख लो। वापस लाने पर अभी का कोई खर्चा नहीं हटेगा।</p>
+      <button class="btn alt" id="export">बैकअप फ़ाइल बनाओ</button><button class="btn alt" id="import">बैकअप से वापस लाओ</button></div></section>`;
+  },
+
+  calc() {
+    const v = calc(expr);
+    const keys = ['C', '⌫', '%', '÷', '7', '8', '9', '×', '4', '5', '6', '−', '1', '2', '3', '+', '00', '0', '.', '='];
+    const names = { C: 'सब मिटाओ', '⌫': 'एक मिटाओ' };
+    return `<section class="calc"><div class="screen num"><div class="ex">${expr || '&nbsp;'}</div><output>${v === null ? (expr ? '—' : '0') : v.toLocaleString('en-IN', { maximumFractionDigits: 6 })}</output></div>
+      <div class="keys">${keys.map(k => `<button data-key="${k}" class="${k === '=' ? 'eq' : /[\d.]/.test(k) ? '' : 'op'}"${names[k] ? ` aria-label="${names[k]}"` : ''}>${k}</button>`).join('')}</div>
+      <button class="btn" id="useCalc"${v !== null && parseAmount(v.toFixed(2)) ? '' : ' disabled'}>इसे खर्चे में लिखो</button></section>`;
+  },
+};
+
+function render() {
+  $('#main').innerHTML = pages[tab]();
+  $('#main').style.paddingBottom = tab === 'calc' ? 0 : '';
+  $('#fab').hidden = tab === 'calc' || tab === 'limit';
+  document.querySelectorAll('nav button').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  if (tab === 'limit') showPerDay();
+}
+function go(to) { tab = to; view.day = null; render(); $('#main').scrollTop = 0; }
+
+function showPerDay() {
+  for (const k of ['week', 'month']) {
+    const p = parseAmount($('#lim-' + k).value);
+    $('#per-' + k).textContent = p ? `मतलब रोज़ लगभग ${rs(Math.floor(p / periodDays(k, today()).length / 100) * 100)}` : '';
+  }
+}
+
+function press(k) {
+  const isOp = c => '+−×÷'.includes(c);
+  if (k === 'C') expr = '';
+  else if (k === '⌫') expr = expr.slice(0, -1);
+  else if (k === '=') { const v = calc(expr); if (v !== null) expr = v.toLocaleString('en-US', { useGrouping: false, maximumFractionDigits: 10 }).replace('-', '−'); }
+  else if (expr.length > 40) return;
+  else if (isOp(k)) { if (expr && expr !== '−') expr = (isOp(expr.slice(-1)) ? expr.slice(0, -1) : expr) + k; else expr = k === '−' ? k : ''; }
+  else expr += k;
+  render();
+}
+
+function openSheet(entry, amount) {
+  editing = entry || null;
+  cat = entry ? entry.cat : cat;
+  $('#sheetTitle').textContent = entry ? 'खर्चा बदलो' : 'नया खर्चा';
+  $('#amt').value = entry ? entry.amt / 100 : amount || '';
+  $('#note').value = entry ? entry.note : '';
+  $('#date').max = today();
+  $('#date').value = entry ? entry.date : (tab === 'report' && view.day <= today() && view.day) || today();
+  $('#del').hidden = !entry;
+  $('#amtErr').hidden = true;
+  showCats();
+  $('#sheet').showModal();
+  if (!entry && !amount) $('#amt').focus();
+}
+function showCats() {
+  $('#cats').innerHTML = Object.keys(CATS).map(c => `<button type="button" data-cat="${c}" aria-pressed="${c === cat}"><span aria-hidden="true">${CATS[c][0]}</span> ${CATS[c][1]}</button>`).join('');
+}
+
+$('#form').onsubmit = ev => {
+  ev.preventDefault();
+  const amt = parseAmount($('#amt').value), date = $('#date').value;
+  $('#amtErr').hidden = !!amt;
+  if (!amt) return $('#amt').focus();
+  if (!date || date > today()) return toast('आज या उससे पहले का दिन चुनो');
+  const entry = { id: editing ? editing.id : Math.max(Date.now(), ...state.entries.map(e => e.id + 1)), date, amt, cat, note: $('#note').value.trim() };
+  const others = state.entries.filter(e => e.id !== entry.id);
+  if (!commit({ ...state, entries: [...others, entry] })) return;
+  $('#sheet').close();
+  toast(`${rs(amt)} लिख लिया`);
+};
+$('#del').onclick = () => {
+  const gone = editing;
+  if (!commit({ ...state, entries: state.entries.filter(e => e.id !== gone.id) })) return;
+  $('#sheet').close();
+  toast('खर्चा हटा दिया', 'वापस लाओ', () => commit({ ...state, entries: [...state.entries, gone] }));
+};
+$('#amt').oninput = () => { $('#amtErr').hidden = true; };
+$('#cancel').onclick = () => $('#sheet').close();
+$('#cats').onclick = ev => { const b = ev.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; showCats(); } };
+$('#fab').onclick = () => openSheet();
+$('#nav').onclick = ev => { const b = ev.target.closest('button'); if (b) go(b.dataset.tab); };
+
+$('#main').oninput = ev => { if (ev.target.dataset.lim) showPerDay(); };
+$('#main').onclick = ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.tab) go(d.tab);
+  else if (d.edit) openSheet(state.entries.find(e => e.id === +d.edit));
+  else if (d.kind) { view = { kind: d.kind, shift: 0, day: null }; render(); }
+  else if (d.shift) { view.shift += +d.shift; view.day = null; render(); }
+  else if (d.day) { view.day = view.day === d.day ? null : d.day; render(); }
+  else if (d.key) press(d.key);
+  else if (b.id === 'useCalc') openSheet(null, parseAmount(calc(expr).toFixed(2)) / 100);
+  else if (b.id === 'export') state.entries.length ? Store.exportFile() : toast('पहले कोई खर्चा लिखो');
+  else if (b.id === 'import') Store.importFile();
+  else if (b.id === 'saveLimits') {
+    const limits = {};
+    for (const k of ['week', 'month']) {
+      const text = $('#lim-' + k).value.trim();
+      limits[k] = parseAmount(text) || 0;
+      if (text && +text !== 0 && !limits[k]) { $('#lim-' + k).focus(); return toast('सही रकम लिखो, जैसे 2000'); }
+    }
+    if (commit({ ...state, limits })) toast('लिमिट सेव हो गई');
+  }
+};
+
+// Called from MainActivity
+function restore(text) {
+  let r;
+  try { r = mergeBackup(state, text); } catch (e) { return toast('यह Kharcha की बैकअप फ़ाइल नहीं है'); }
+  unreadable = false;
+  if (commit(r.state)) toast(r.added ? `${r.added} खर्चे वापस आ गए` : 'इस बैकअप में कुछ नया नहीं था');
+}
+function goBack() {
+  if ($('#sheet').open) { $('#sheet').close(); return true; }
+  if (tab !== 'home') { go('home'); return true; }
+  return false;
+}
+
+// Coming back the next morning must show the new day, without wiping a half-typed limit
+let shownDay = today();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && shownDay !== today()) { shownDay = today(); render(); } });
+
+render();
+if (unreadable) commit();
+</script>
+</body>
+</html>
