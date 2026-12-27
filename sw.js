@@ -1,4 +1,4 @@
-/* Offline support for the 2nd year site; 1st-year/ and 3rd-year/ have their own sw.js. Pages come from the network first, so a new version shows up
+/* Offline support for the 2nd year site; 1st-year/, 3rd-year/ and dist/online/ have their own sw.js. Pages come from the network first, so a new version shows up
    as soon as there is internet; the saved copy is used when offline or slow. */
 const CACHE = 'pyq2-v1';
 const FILES = ['./', 'manifest.webmanifest', 'fonts/inter.woff2', 'fonts/source-serif-4.woff2',
@@ -20,7 +20,7 @@ async function save(key, res) {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (['1st-year', '3rd-year'].some(d => url.pathname.startsWith(new URL(d, location).pathname))) return;
+  if (['1st-year', '3rd-year', 'dist'].some(d => url.pathname.startsWith(new URL(d, location).pathname))) return;
   if (e.request.mode === 'navigate') {
     if (!/\/(index\.html)?$/.test(url.pathname)) return;
     const net = fetch(url.pathname, { cache: 'no-cache' }).then(r => save('./', r));
