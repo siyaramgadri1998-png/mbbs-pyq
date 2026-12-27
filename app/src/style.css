@@ -36,7 +36,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #bar .wrap{display:flex;align-items:center;gap:8px;height:58px;padding:0 8px}
 .ib{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;flex:none}.ib:active{background:var(--panel2)}
 .crumb{flex:1;min-width:0;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crumb a{text-decoration:none;color:var(--muted);padding:12px 0}.crumb a+a::before,.crumb a+span::before{content:"/";margin:0 7px;color:var(--line)}
-.brand{flex:1;padding-left:8px;font-weight:800;font-stretch:116%;font-size:18px;text-decoration:none}.brand i{font-style:normal;color:var(--pink)}
+.brand{flex:1;padding-left:8px;font-weight:800;font-stretch:116%;font-size:min(18px,4.3vw);white-space:nowrap;text-decoration:none}.brand i{font-style:normal;color:var(--pink)}
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 #nav a{flex:1;max-width:130px;height:var(--nav);display:grid;place-content:center;justify-items:center;gap:3px;text-decoration:none;font-size:13px;font-weight:600;color:var(--muted);position:relative}
 #nav a[aria-current]{color:var(--text)}#nav a[aria-current]::before{content:"";position:absolute;top:-1px;width:44px;height:3px;border-radius:0 0 3px 3px;background:var(--ac)}#nav a[aria-current] svg{color:var(--ac)}

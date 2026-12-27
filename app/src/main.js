@@ -62,8 +62,8 @@ function render(back) {
 }
 function bar(items) {
   const sw = `<button class="ib" data-act="theme" aria-label="Change to ${theme() === 'dark' ? 'light' : 'dark'} theme">${icon(theme() === 'dark' ? 'sun' : 'moon')}</button>`;
-  $('#bar').innerHTML = `<div class="wrap">${items ? `<button class="ib" data-act="back" aria-label="Back">${icon('back')}</button><div class="crumb">${crumbs(innerWidth < 700 ? items.slice(-2) : items)}</div>` : '<a class="brand" href="#/">MBBS PYQ <i>By Siyaram</i></a>'}${sw}</div>`;
-  document.title = (items ? items.at(-1)[0] + ' · ' : '') + 'MBBS PYQ By Siyaram';
+  $('#bar').innerHTML = `<div class="wrap">${items ? `<button class="ib" data-act="back" aria-label="Back">${icon('back')}</button><div class="crumb">${crumbs(innerWidth < 700 ? items.slice(-2) : items)}</div>` : '<a class="brand" href="#/">MBBS PYQ <i>by @Siyaram1998</i></a>'}${sw}</div>`;
+  document.title = (items ? items.at(-1)[0] + ' · ' : '') + 'MBBS PYQ by @Siyaram1998';
 }
 $('#foot').innerHTML = `Made by <b>@siyaram1998</b><br><a href="#/credits">Picture credits</a>`;
 const paint = html => { view.innerHTML = `<div class="wrap">${html}</div>`; };

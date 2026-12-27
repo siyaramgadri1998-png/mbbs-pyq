@@ -1,7 +1,7 @@
 {
   "private": true,
   "type": "module",
-  "description": "MBBS PYQ By Siyaram: source of dist/offline and dist/online",
+  "description": "MBBS PYQ by @Siyaram1998: source of dist/offline and dist/online",
   "scripts": {
     "build": "node build.mjs",
     "test": "node test/data.test.mjs && node test/site.test.mjs"
