@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kharcha</title>
+<title>Expenses</title>
 <style>
-:root{--ink:#17241f;--soft:#56655f;--line:#dbe3de;--bg:#f1f5f2;--card:#fff;--brand:#0b4f41;--bar:#2a8a72;--track:#dfe8e3;--gold:#f4b740;--over:#b3261e;--onbrand:#cfe3db}
+:root{--ink:#1c1530;--soft:#625b75;--line:#e6e1f0;--bg:#faf8fd;--card:#fff;--brand:#5b2be0;--bar:#e0266f;--track:#ece7f6;--gold:#ffc93c;--over:#b3261e;--onbrand:#f6e9ff;--glow:linear-gradient(150deg,#5b2be0,#c2257f 68%,#dc3f45)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -17,7 +17,7 @@ main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:88px}
 h1,h2,p{margin:0}
 h2{font-size:1rem;font-weight:700}
 .num{font-variant-numeric:tabular-nums}
-.hero{background:var(--brand);color:#fff;padding:20px 20px 24px}
+.hero{background:var(--glow);color:#fff;padding:20px 20px 24px}
 .hero p:not(.big){color:var(--onbrand)}
 .hero h1{font-size:1rem;font-weight:500}
 .big{font-size:3.25rem;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:2px 0 4px}
@@ -52,7 +52,7 @@ section{padding:20px 20px 0}
 .step button{width:48px;height:48px;font-size:1.5rem;border-radius:10px}
 .step button:disabled{opacity:.25}
 label{display:block;font-weight:600}
-input{width:100%;margin-top:6px;padding:12px;border:1px solid #8fa098;border-radius:10px;background:var(--card)}
+input{width:100%;margin-top:6px;padding:12px;border:1px solid #958da8;border-radius:10px;background:var(--card)}
 .field{margin-top:16px}
 .btn{display:block;width:100%;padding:14px;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;text-align:center;margin-top:16px}
 .btn.alt{background:none;color:var(--brand);border:1px solid var(--brand);margin-top:10px}
@@ -62,9 +62,9 @@ nav{display:flex;background:var(--card);border-top:1px solid var(--line)}
 nav button{flex:1;padding:8px 2px 9px;font-size:.8125rem;color:var(--soft)}
 nav svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-current]{color:var(--brand);font-weight:700}
-#fab{position:fixed;right:18px;bottom:84px;background:var(--gold);color:var(--ink);font-weight:700;padding:14px 20px;border-radius:14px;box-shadow:0 3px 10px #17241f40}
+#fab{position:fixed;right:18px;bottom:84px;background:var(--glow);color:#fff;font-weight:700;padding:14px 20px;border-radius:14px;box-shadow:0 3px 10px #1c153050}
 dialog{border:0;padding:20px;width:100%;max-width:560px;max-height:94%;margin:auto auto 0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);overflow-y:auto}
-dialog::backdrop{background:#0b1f1a99}
+dialog::backdrop{background:#1c153099}
 #amt{font-size:2rem;font-weight:700;padding:8px 12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chips button{padding:9px 12px;border:1px solid var(--line);border-radius:10px}
@@ -80,6 +80,7 @@ dialog::backdrop{background:#0b1f1a99}
 .keys button:active{filter:brightness(.92)}
 #toast{position:fixed;left:16px;right:16px;bottom:148px;background:var(--ink);color:#fff;padding:14px 16px;border-radius:12px;display:flex;justify-content:space-between;gap:16px;z-index:9}
 #toast button{color:var(--gold);font-weight:700}
+.made{text-align:center;color:var(--soft);font-size:.875rem;padding:28px 20px 0}
 </style>
 </head>
 <body>
@@ -225,7 +226,7 @@ const pages = {
 };
 
 function render() {
-  $('#main').innerHTML = pages[tab]();
+  $('#main').innerHTML = pages[tab]() + (tab === 'calc' ? '' : '<p class="made">Made by <b>@siyaram1998</b></p>');
   $('#main').style.paddingBottom = tab === 'calc' ? 0 : '';
   $('#fab').hidden = tab === 'calc' || tab === 'limit';
   document.querySelectorAll('nav button').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
@@ -321,7 +322,7 @@ $('#main').onclick = ev => {
 // Called from MainActivity
 function restore(text) {
   let r;
-  try { r = mergeBackup(state, text); } catch (e) { return toast('यह Kharcha की बैकअप फ़ाइल नहीं है'); }
+  try { r = mergeBackup(state, text); } catch (e) { return toast('यह Expenses की बैकअप फ़ाइल नहीं है'); }
   unreadable = false;
   if (commit(r.state)) toast(r.added ? `${r.added} खर्चे वापस आ गए` : 'इस बैकअप में कुछ नया नहीं था');
 }

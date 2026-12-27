@@ -41,5 +41,5 @@ Made by **@siyaram1998**
 
 ## kharcha/
 
-A separate offline Android app for tracking daily expenses. It has nothing to do with the question sites.
+A separate offline Android app, shown as "Expenses", for tracking daily expenses. It has nothing to do with the question sites.
 `node kharcha/test.js` tests its logic and `kharcha/build.sh` builds the APK. The signing key is not in this repository.

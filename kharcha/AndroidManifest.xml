@@ -3,7 +3,7 @@
      manageSpaceActivity: Settings opens the app instead of offering "Clear data".
      hasFragileUserData: uninstalling asks whether to keep the data. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="app.kharcha" android:versionCode="1" android:versionName="1.0">
+    package="app.kharcha" android:versionCode="2" android:versionName="1.1">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
     <application
         android:label="@string/app_name"
