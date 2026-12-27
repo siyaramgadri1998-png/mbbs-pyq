@@ -1,9 +1,9 @@
 // Ticks, bookmarks and settings. Kept in this browser only; every access is guarded because some phones block storage for opened files.
-const KEY = 'pyq3d';
+const KEY = 'pyq3d', other = { done: new Set(), saved: new Set() };   // other: ticks this file has no question for, kept so that a one-year file never deletes the other years'
 export const store = { done: new Set(), saved: new Set(), theme: '', lite: null, kept: true };
-const pack = () => ({ app: KEY, v: 1, done: [...store.done], saved: [...store.saved], theme: store.theme, lite: store.lite });
+const pack = () => ({ app: KEY, v: 1, done: [...store.done, ...other.done], saved: [...store.saved, ...other.saved], theme: store.theme, lite: store.lite });
 export function load(known) {
-  try { read(JSON.parse(localStorage.getItem(KEY) || '{}'), known); localStorage.setItem(KEY + '-test', '1'); localStorage.removeItem(KEY + '-test'); } catch { store.kept = false; }
+  try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); read(o, known); for (const k in other) if (Array.isArray(o[k])) for (const id of o[k]) if (!known.has(id)) other[k].add(id); localStorage.setItem(KEY + '-test', '1'); localStorage.removeItem(KEY + '-test'); } catch { store.kept = false; }
 }
 export function save() { try { localStorage.setItem(KEY, JSON.stringify(pack())); store.kept = true; } catch { store.kept = false; } return store.kept; }
 function read(o, known) {

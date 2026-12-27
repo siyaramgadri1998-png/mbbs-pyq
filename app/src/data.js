@@ -5,9 +5,9 @@ const sum = (a, f) => a.reduce((n, x) => n + f(x), 0);
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 export function build(raw, pictures) {
-  const db = { years: raw.years, subjects: [], chapters: [], questions: [], subject: new Map(), chapter: new Map(), question: new Map(), maker: raw.maker };
-  raw.years.forEach((y, yi) => {
-    y.no = yi + 1;
+  const db = { years: raw.years, solo: raw.years.length === 1 ? raw.years[0].id : 0, subjects: [], chapters: [], questions: [], subject: new Map(), chapter: new Map(), question: new Map(), maker: raw.maker };
+  raw.years.forEach(y => {
+    y.no = y.id;
     for (const s of y.subjects) {
       s.year = y; s.paper = new Map(s.papers.map(p => [p.id, p])); s.questions = [];
       s.examYears = [...new Set(s.papers.map(p => p.year).filter(Boolean))].sort();
@@ -55,7 +55,7 @@ export function search(db, f) {
 
 // The questions asked most often; with an exam year, those asked most often in that year.
 export function top(db, scope, exam, n) {
-  const pool = !scope ? db.questions : db.subject.has(scope) ? db.subject.get(scope).questions : db.years[scope - 1].subjects.flatMap(s => s.questions);
+  const pool = !scope ? db.questions : db.subject.has(scope) ? db.subject.get(scope).questions : db.questions.filter(q => q.subject.year.no === +scope);
   const score = q => exam ? q.byYear[exam] || 0 : q.times;
   return pool.filter(score).sort((a, b) => score(b) - score(a) || b.times - a.times).slice(0, n);
 }

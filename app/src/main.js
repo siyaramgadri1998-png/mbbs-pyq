@@ -6,7 +6,7 @@ import { esc, nf, plural, times, icon, ring, stats, level, crumbs, select, quest
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const json = id => JSON.parse(document.getElementById(id).textContent);
-const pics = json('pics'), db = D.build(json('data'), pics), root = document.documentElement, view = $('#view');
+const pics = json('pics'), db = D.build(json('data'), pics), root = document.documentElement, view = $('#view'), solo = db.solo, yearOf = n => db.years.find(y => y.no === n);   // solo: the number of the year when this file holds only one
 const quiet = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 for (const c of db.chapters) { const s = c.name.split(/ [(—]|, | \/ /)[0]; c.short = s.length > 34 ? s.slice(0, 32).trimEnd() + '…' : s; }
 load(db.question);
@@ -63,7 +63,7 @@ function render(back) {
 function bar(items) {
   const sw = `<button class="ib" data-act="theme" aria-label="Change to ${theme() === 'dark' ? 'light' : 'dark'} theme">${icon(theme() === 'dark' ? 'sun' : 'moon')}</button>`;
   $('#bar').innerHTML = `<div class="wrap">${items ? `<button class="ib" data-act="back" aria-label="Back">${icon('back')}</button><div class="crumb">${crumbs(innerWidth < 700 ? items.slice(-2) : items)}</div>` : '<a class="brand" href="#/">MBBS PYQ <i>by @Siyaram1998</i></a>'}${sw}</div>`;
-  document.title = (items ? items.at(-1)[0] + ' · ' : '') + 'MBBS PYQ by @Siyaram1998';
+  document.title = (items ? items.at(-1)[0] + ' · ' : '') + `${solo ? yearOf(solo).name + ' ' : ''}MBBS PYQ by @Siyaram1998`;
 }
 $('#foot').innerHTML = `Made by <b>@siyaram1998</b><br><a href="#/credits">Picture credits</a>`;
 const paint = html => { view.innerHTML = `<div class="wrap">${html}</div>`; };
@@ -77,20 +77,20 @@ function count() { if (quiet()) return; for (const b of $$('[data-n]', view)) { 
 
 /* ---------- home and year ---------- */
 const subjectRow = s => `<a class="srow" href="#/s/${s.id}"><span class="grow"><b>${esc(s.name)}</b><small>${plural(s.questions.length, 'question')}, asked ${times(s.times)}</small></span>${ring(s.questions)}</a>`;
-const yearList = no => `<div class="years${no ? ' one' : ''}">${db.years.filter(y => !no || y.no === no).map(y => `<section class="year panel" data-y="${y.no}"><h2>${esc(y.name)}</h2>${y.subjects.map(subjectRow).join('')}</section>`).join('')}</div>${no ? '<div class="row" style="justify-content:center;margin-top:16px"><a class="btn" href="#/">All years</a></div>' : ''}`;
+const yearList = no => `<div class="years${no ? ' one' : ''}">${db.years.filter(y => !no || y.no === no).map(y => `<section class="year panel" data-y="${y.no}"><h2>${esc(y.name)}</h2>${y.subjects.map(subjectRow).join('')}</section>`).join('')}</div>${no && !solo ? '<div class="row" style="justify-content:center;margin-top:16px"><a class="btn" href="#/">All years</a></div>' : ''}`;
 function home(y) {
-  const no = +y || 0, yr = db.years[no - 1]; view.dataset.y = no || '';
-  const head = n => n ? `<h1>${esc(db.years[n - 1].name)}</h1><p>${esc(db.years[n - 1].subjects.map(s => s.name).join(', '))}</p>` : `<h1>See what comes again and again</h1><p>${plural(db.questions.length, 'question')} from ${db.subjects.length} subjects, asked ${times(db.subjects.reduce((a, s) => a + s.times, 0))}.</p>`;
-  bar(no ? [['Home', '#/'], [yr.name]] : null);
-  paint(`<div class="hero">${head(no)}</div>${lite() ? '' : `<div class="stage${innerWidth < 700 ? ' tall' : ''}" style="--h:${innerWidth < 700 ? '68svh' : '58svh'}" id="st"></div><p class="hint">Drag to turn. Tap a year or a subject.</p>`}<p class="by">Made by <b>@siyaram1998</b></p><div id="yl">${yearList(no)}</div>`);
-  in3D(() => { const v = G.homeScene({ years: db.years.map(y => ({ no: y.no, name: y.name, color: hue(y.no), subjects: y.subjects.map(s => ({ id: s.id, name: s.name, model: SUBJECT_MODEL[s.id] })) })), focus: no, onYear: n => go('#/y/' + n), onSubject: id => go('#/s/' + id) }); G.show($('#st'), v); page.v = v; });
+  const no = solo || +y || 0, yr = yearOf(no); view.dataset.y = no || '';
+  const head = n => n && !solo ? `<h1>${esc(yearOf(n).name)}</h1><p>${esc(yearOf(n).subjects.map(s => s.name).join(', '))}</p>` : `<h1>${solo ? esc(yr.name) : 'See what comes again and again'}</h1><p>${plural(db.questions.length, 'question')} from ${db.subjects.length} subjects, asked ${times(db.subjects.reduce((a, s) => a + s.times, 0))}.</p>`;
+  bar(no && !solo ? [['Home', '#/'], [yr.name]] : null);
+  paint(`<div class="hero">${head(no)}</div>${lite() ? '' : `<div class="stage${innerWidth < 700 && !solo ? ' tall' : ''}" style="--h:${innerWidth < 700 ? solo ? '44svh' : '68svh' : '58svh'}" id="st"></div><p class="hint">Drag to turn. Tap a ${solo ? '' : 'year or a '}subject.</p>`}<p class="by">Made by <b>@siyaram1998</b></p><div id="yl">${yearList(no)}</div>`);
+  in3D(() => { const v = G.homeScene({ years: db.years.map(y => ({ no: y.no, name: y.name, color: hue(y.no), subjects: y.subjects.map(s => ({ id: s.id, name: s.name, model: SUBJECT_MODEL[s.id] })) })), focus: no, onYear: n => solo || go('#/y/' + n), onSubject: id => go('#/s/' + id) }); G.show($('#st'), v); page.v = v; });
   // Going between Home and a year keeps the scene and only moves the camera.
-  page.stay = (r, a) => { if (r !== '' && r !== 'y' || !page.v) return false; const n = r === 'y' ? +a[0] || 0 : 0; page.v.focusOn(n); view.dataset.y = $('#nav').dataset.y = $('#bar').dataset.y = n || ''; bar(n ? [['Home', '#/'], [db.years[n - 1].name]] : null); $('.hero').innerHTML = head(n); $('#yl').innerHTML = yearList(n); return true; };
+  page.stay = (r, a) => { if (r !== '' && r !== 'y' || !page.v) return false; const n = solo || (r === 'y' ? +a[0] || 0 : 0); page.v.focusOn(n); view.dataset.y = $('#nav').dataset.y = $('#bar').dataset.y = n || ''; bar(n && !solo ? [['Home', '#/'], [yearOf(n).name]] : null); $('.hero').innerHTML = head(n); $('#yl').innerHTML = yearList(n); return true; };
 }
 
 /* ---------- subject ---------- */
 const tabs = (s, on) => `<nav class="chips" aria-label="${esc(s.name)}">${[['s', 'Chapters'], ['trends', 'Trends'], ['marks', 'Marks'], ['top', 'Repeated']].map(([r, t]) => `<a class="chip" href="#/${r}/${s.id}"${r === on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
-const path = (s, ...more) => [[s.year.name, '#/y/' + s.year.no], more.length ? [s.name, '#/s/' + s.id] : [s.name], ...more];
+const path = (s, ...more) => [[s.year.name, solo ? '#/' : '#/y/' + s.year.no], more.length ? [s.name, '#/s/' + s.id] : [s.name], ...more];
 const about = s => `<details class="about"><summary>About this data</summary><ul>${s.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></details>`;
 const NAMES = ['Not asked', 'Low', 'Medium', 'High'];
 function subject(id) {
@@ -171,7 +171,7 @@ function most(scope) {
   const st = S.top; if (scope !== undefined) st.scope = scope; const sc = st.scope, s = db.subject.get(sc), no = s ? s.year.no : +sc || 0; view.dataset.y = no || ''; bar([['Home', '#/'], ['Most repeated']]);
   const n = sc ? 20 : 30, qs = D.top(db, sc, st.exam, n), ey = s ? s.examYears : db.examYears; if (st.exam && !ey.includes(+st.exam)) { st.exam = ''; return most(); }
   paint(`<div style="padding:8px 0 12px"><h1>Most repeated</h1><p class="muted" style="margin-top:6px">Tap a card to see its exam years.</p></div>
-<div class="chips">${[['', 'All'], ...db.years.map(y => [String(y.no), y.name])].map(([v, t]) => `<a class="chip" href="#/top/${v}" data-y="${v}"${v === sc ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</div>
+${solo ? '' : `<div class="chips">${[['', 'All'], ...db.years.map(y => [String(y.no), y.name])].map(([v, t]) => `<a class="chip" href="#/top/${v}" data-y="${v}"${v === sc ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</div>`}
 <div class="row" style="margin:12px 0 18px">${select('subject', 'Subject', s ? sc : '', [['', 'All subjects'], ...db.subjects.filter(x => !no || x.year.no === no).map(x => [x.id, x.name])], 'go-top')}${select('exam', 'Exam year', st.exam, [['', 'All years'], ...ey.map(y => [y, y])], 'top-exam')}</div>
 <div class="cards">${qs.map((q, i) => { const t = st.exam ? q.byYear[st.exam] : q.times, ys = q.subject.examYears, m = Math.max(1, ...Object.values(q.byYear)); return `<div class="card" data-y="${q.subject.year.no}" data-id="${esc(q.id)}"><div class="in"><button class="f front" data-act="flip" aria-label="Turn card ${i + 1}"><span class="top"><b class="num">${t}×</b><span class="muted">${i + 1}. ${esc(q.subject.name)}</span></span><span class="t">${esc(q.text)}</span><span class="turn">${icon('again')}Exam years</span></button>
 <div class="f b"><div class="cols">${ys.map(y => { const k = q.byYear[y] || 0; return `<div>${k ? `<b>${k}</b><i style="height:${k / m * 64}px"></i>` : ''}${y}</div>`; }).join('')}</div>${q.unknownYear ? `<span class="muted" style="font-size:14px">${times(q.unknownYear)} with no year given</span>` : ''}<div class="row"><a class="btn main grow" href="#/c/${q.chapter.id}/${q.topic.id}">See all papers</a><button class="btn" data-act="flip" aria-label="Turn back">${icon('again')}</button></div></div></div></div>`; }).join('')}</div>${qs.length ? '' : '<p class="empty">No question for this choice.</p>'}`);
@@ -180,12 +180,12 @@ function most(scope) {
 /* ---------- search ---------- */
 function find() {
   const f = S.search; bar([['Home', '#/'], ['Search']]);
-  paint(`<h1 style="padding:8px 0 14px">Search</h1><div class="find">${icon('find')}<input type="search" id="sq" placeholder="Word or topic, like brachial" aria-label="Search all questions" autocomplete="off" enterkeyhint="search" value="${esc(f.q)}"><button class="ib" data-act="clearq" aria-label="Clear the search">${icon('x')}</button></div><div class="chips" id="fl" style="margin-top:10px"></div><p class="row" style="margin:12px 0;min-height:48px"><b class="grow" id="sn" aria-live="polite"></b><button class="btn" data-act="clearf" id="cf">Clear filters</button></p><div class="list wide" id="sl"></div>`);
+  paint(`<h1 style="padding:8px 0 14px">Search</h1><div class="find">${icon('find')}<input type="search" id="sq" placeholder="Word or topic, like ${{ 2: 'inflammation', 3: 'cataract' }[solo] || 'brachial'}" aria-label="Search all questions" autocomplete="off" enterkeyhint="search" value="${esc(f.q)}"><button class="ib" data-act="clearq" aria-label="Clear the search">${icon('x')}</button></div><div class="chips" id="fl" style="margin-top:10px"></div><p class="row" style="margin:12px 0;min-height:48px"><b class="grow" id="sn" aria-live="polite"></b><button class="btn" data-act="clearf" id="cf">Clear filters</button></p><div class="list wide" id="sl"></div>`);
   $('#sq').oninput = e => { f.q = e.target.value; results(); }; filters(); results();
 }
 function filters() {
   const f = S.search, subs = db.subjects.filter(s => !f.year || s.year.no === +f.year), s = db.subject.get(f.subject);
-  $('#fl').innerHTML = select('year', 'Year', f.year, [['', 'All years'], ...db.years.map(y => [y.no, y.name])]) + select('subject', 'Subject', f.subject, [['', 'All subjects'], ...subs.map(s => [s.id, s.name])])
+  $('#fl').innerHTML = (solo ? '' : select('year', 'Year', f.year, [['', 'All years'], ...db.years.map(y => [y.no, y.name])])) + select('subject', 'Subject', f.subject, [['', 'All subjects'], ...subs.map(s => [s.id, s.name])])
     + (s ? select('chapter', 'Chapter', f.chapter, [['', 'All chapters'], ...s.chapters.map(c => [c.id, `${c.no}. ${c.name}`])]) : '') + select('marks', 'Marks', f.marks, [['', 'Any marks'], ...db.marks.map(m => [m, `${m} mark${m === 1 ? '' : 's'}`]), ['none', 'Not given']]) + select('min', 'Times asked', f.min, [['', 'Any number'], ...[2, 3, 5, 7, 10, 15].map(n => [n, `${n} or more`])])
     + select('exam', 'Exam year', f.exam, [['', 'Any year'], ...(s ? s.examYears : db.examYears).map(y => [y, y])]) + select('type', 'Type', f.type, [['', 'All types'], ...Object.entries(D.TYPES)]);
 }

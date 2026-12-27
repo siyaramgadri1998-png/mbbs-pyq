@@ -163,7 +163,7 @@ export function homeScene({ years, focus, onYear, onSubject }) {
     scene, labels, target: [0, 0, 0], box: [4.4, 8], pitch: .35, yaw: 0, limits: { pitch: [.05, .6] }, idle: true, plats, sense: 1,
     resize(asp) {
       const tall = asp < 1.15; plats.forEach((p, i) => p.g.position.set(tall ? 0 : (i - 1) * 4.7, tall ? (1 - i) * 3.3 : (i === 1 ? .1 : -.1), 0));
-      const f = focus && plats[focus - 1]; v.box = f ? [4.5, 3.4] : tall ? [4.2, 9.9] : [14.4, 4.4]; v.target = f ? [f.g.position.x, f.g.position.y + .2, 0] : [0, tall ? -.2 : .15, 0]; if (!trip) Object.assign(pose, home(v), { yaw: pose.yaw }); else Object.assign(trip.to, home(v)); labels.forEach(l => l.off = f && !f.objs.some(o => o.hold === l.at) && l.at !== f.g);
+      const f = focus && plats.find(p => p.y.no === focus); v.box = f ? [4.5, 3.4] : tall ? [4.2, 9.9] : [14.4, 4.4]; v.target = f ? [f.g.position.x, f.g.position.y + .2, 0] : [0, tall ? -.2 : .15, 0]; if (!trip) Object.assign(pose, home(v), { yaw: pose.yaw }); else Object.assign(trip.to, home(v)); labels.forEach(l => l.off = f && !f.objs.some(o => o.hold === l.at) && l.at !== f.g);
     },
     turn(yaw) { plats.forEach(p => p.top.rotation.y = -yaw); },
     tick(t, now) {
