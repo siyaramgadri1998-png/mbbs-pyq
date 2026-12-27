@@ -13,7 +13,7 @@ def resolve(figs_file, drawings_file, only=()):
     out, problems = {'chapters': {}, 'topics': {}, 'files': {}}, []
     def find(src, where):
         if src in drawn: return 'd:' + src
-        if re.fullmatch(r'[a-z0-9-]+', src): problems.append(f'{where}: drawing "{src}" is missing'); return None
+        if re.fullmatch(r'[a-z][a-z0-9-]*', src): problems.append(f'{where}: drawing "{src}" is missing'); return None
         hits = [f for f in figs if f['file'][6:].startswith(src)] or [f for f in figs if src in f['file']]
         names = {f['file'] for f in hits}
         if len(names) != 1: problems.append(f'{where}: "{src}" ' + ('not found' if not names else f'fits {sorted(names)[:5]}')); return None
