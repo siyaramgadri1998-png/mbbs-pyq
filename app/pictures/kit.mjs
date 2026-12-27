@@ -38,7 +38,7 @@ export function arrow(x1, y1, x2, y2, c = C.soft, sw = 4) {
 export function frame(title, h, body) {
   const t = text(title, W / 2, 26, { size: 32, bold: true, max: 640, anchor: 'middle' });
   const top = 26 + t.h + 14, H = Math.ceil(top + h + 26);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${FONT}"><rect width="${W}" height="${H}" fill="${C.bg}"/>${t.svg}<g transform="translate(0 ${r(top)})">${body}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${FONT}"><title>${esc(title)}</title><rect width="${W}" height="${H}" fill="${C.bg}"/>${t.svg}<g transform="translate(0 ${r(top)})">${body}</g></svg>`;
 }
 const split = s => { const i = s.indexOf('|'); return i < 0 ? [s, ''] : [s.slice(0, i), s.slice(i + 1)]; };
 

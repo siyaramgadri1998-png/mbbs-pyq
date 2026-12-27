@@ -20,7 +20,7 @@
   "physio-7": "2611_blood_flow_in_the_nephron",
   "physio-8": "1801_the_endocrine_system",
   "physio-9": "figure_28_02_01",
-  "physio-10": "1303_human_neuroaxis",
+  "physio-10": "1306_lobes_of_cerebral_cortexn",
   "physio-11": "1413_structure_of_the_eye",
   "physio-12": "2523_the-hypothalamus_controls_thermoregulation",
   "physio-13": "d:physician-role",
@@ -2147,19 +2147,6 @@
    "book": "Anatomy and Physiology 2e",
    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
    "file": "https://github.com/openstax/osbooks-anatomy-physiology/blob/main/media/1801_The_Endocrine_System.jpg",
-   "licence": "http://creativecommons.org/licenses/by-nc-sa/4.0/"
-  },
-  "1303_human_neuroaxis": {
-   "w": 812,
-   "h": 652,
-   "bytes": 32928,
-   "title": "Human Neuraxis",
-   "alt": "This figure shows the neuroaxis in a human being in the left panel and a dog in the right panel.",
-   "caption": "The mammalian nervous system is arranged with the neural tube running along an anterior to posterior axis, from nose to tail for a four-legged animal like a dog. Humans, as two-legged animals, have a bend in the neuraxis between the brain stem and the diencephalon, along with a bend in the neck, so that the eyes and the face are oriented forward.",
-   "credit": "",
-   "book": "Anatomy and Physiology 2e",
-   "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
-   "file": "https://github.com/openstax/osbooks-anatomy-physiology/blob/main/media/1303_Human_Neuroaxis.jpg",
    "licence": "http://creativecommons.org/licenses/by-nc-sa/4.0/"
   },
   "2523_the-hypothalamus_controls_thermoregulation": {
