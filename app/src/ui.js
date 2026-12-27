@@ -1,5 +1,5 @@
 // Pieces of page: each function returns HTML text.
-import { TYPES, LEVELS } from './data.js';
+import { TYPES, LEVELS, history, uniTimes } from './data.js';
 import { store } from './store.js';
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const nf = n => n.toLocaleString('en-IN');
@@ -24,13 +24,19 @@ export const select = (name, label, val, opts, act = 'filter') => `<label class=
 const marksText = q => q.marksText ? (/[^\d\s/]/.test(q.marksText) || q.marks.length > 1 ? `Marks: ${q.marksText}` : `${q.marksText} mark${q.marksText === '1' ? '' : 's'}`) : 'Marks not given';
 /** The exam years of the subject, with how often the question came in each. */
 export const strip = (q, ramp) => { const ys = q.subject.examYears, m = Math.max(...Object.values(q.byYear), 1); return `<div class="strip" role="img" aria-label="Asked in ${esc(Object.entries(q.byYear).map(([y, n]) => `${y}: ${n}`).join(', ') || 'years not given')}">${ys.map(y => { const n = q.byYear[y] || 0; return `<div><b${n ? ` style="${ramp(n / Math.max(m, 3))}"` : ''}>${n || '–'}</b>${y}</div>`; }).join('')}</div>`; };
-const papers = q => `<details><summary>${q.asked.length ? `Papers (${q.asked.length}${q.unnamed ? ` named, ${q.unnamed} not named` : ''})` : `Papers not named in the file (${q.unnamed || 0})`}</summary><ul>${q.asked.map(a => { const p = q.subject.paper.get(a.paper), more = [a.place, a.marks ? `${a.marks} marks` : '', a.style, a.times > 1 ? `${a.times} times in this paper` : ''].filter(Boolean).map(esc).join(' · '); return `<li>${esc(p.name && p.name !== p.label ? p.name : p.label)}${p.year && !String(p.name).includes(p.year) ? ` (${esc([p.date || p.year].join(''))})` : ''}${more ? `<small>${more}</small>` : ''}${a.wording && a.wording !== q.text ? `<small>“${esc(a.wording)}”</small>` : ''}</li>`; }).join('')}</ul></details>`;
+const place = t => esc(t.replace(/^([IVAB]+)-(?=\d)/, 'Section $1, Q.').replace(/^Sec /, 'Section '));
+const marksOf = m => m === '?' ? 'marks not clear' : m === '1' ? '1 mark' : esc(m.replace(/^([^\s(]+)( \(.*\))?$/, '$1 marks$2'));
+/** Every paper the question came in, year by year. */
+const facts = a => [/^#/.test(a.paper) && `Paper ${esc(a.paper)}`, a.place && place(a.place), a.style && esc(a.style), a.marks && marksOf(a.marks)].filter(Boolean).join(' · ');   // Pathology questions point to papers by their # number
+const timeline = q => `<ol class="tl">${history(q).map(g => `<li><h4><b class="num">${g.year || 'Year not given'}</b><span>${times(g.n)}</span></h4><ul>${g.papers.map(p => `<li${p.uni ? ' class="uni"' : ''}><span class="mon">${p.when || '–'}</span><div><p class="pp"><b>${esc(p.inst)}</b>${p.exam ? `<span>${esc(p.exam)}</span>` : ''}${p.a.times > 1 ? `<span>${p.a.times} times</span>` : ''}</p>${facts(p.a) ? `<p class="pq">${facts(p.a)}</p>` : ''}${p.a.wording && p.a.wording !== q.text ? `<p class="pw">“${esc(p.a.wording)}”</p>` : ''}${p.more ? `<p class="pm">${esc(p.more)}</p>` : ''}</div></li>`).join('')}${g.unnamed ? `<li><span class="mon">–</span><div><p class="pq">${times(g.unnamed)[0].toUpperCase() + times(g.unnamed).slice(1)} in papers the file does not name</p></div></li>` : ''}</ul></li>`).join('')}</ol>`;
 const hl = (text, words) => { let h = esc(text); for (const w of words) if (w.length > 1) h = h.replace(new RegExp(`(?![^<]*>)(${esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![^&]{0,5};)`, 'gi'), '<mark>$1</mark>'); return h; };
-export function question(q, { where, noText, words = [], ramp }) {
-  const s = store.saved.has(q.id), d = store.done.has(q.id);
+/** A question with its history. In a list a tap opens the papers; with `open` they are shown at once, after the picture. */
+export function question(q, { where, noText, words = [], ramp, open, pic = '' }) {
+  const s = store.saved.has(q.id), d = store.done.has(q.id), uni = uniTimes(q), col = q.times - uni - (q.unnamed || 0);
+  const head = `${noText ? '' : `<p class="t">${hl(q.text, words)}</p>`}<div class="ask">${noText ? '' : `<b class="num">${q.times}×</b>`}<p>Asked ${times(q.times)}<small>${[uni && `${uni} University`, col && `${col} college`, q.unnamed && `${q.unnamed} not named`].filter(Boolean).join(' · ')}</small></p></div>
+${strip(q, ramp)}${q.unknownYear ? `<p class="n">${q.unknownYear === q.times ? 'Year' : `${times(q.unknownYear)[0].toUpperCase() + times(q.unknownYear).slice(1)}, year`} not given in the file.</p>` : ''}<div class="meta"><span>${esc(q.style || TYPES[q.type])}</span><span>${esc(marksText(q))}</span></div>`;
+  const rest = `${pic}${q.note ? `<p class="n">${esc(q.note)}</p>` : ''}${q.marksNote ? `<p class="n">Marks: ${esc(q.marksNote)}</p>` : ''}${open ? '<h3 class="th">Years and papers</h3>' : ''}${timeline(q)}`;
   return `<article class="q" data-q="${esc(q.id)}" data-y="${q.subject.year.no}">${where ? `<a class="where" href="#/c/${q.chapter.id}/${q.topic.id}"><i></i>${esc(q.subject.name)} › ${esc(q.chapter.short)}</a>` : ''}
-${noText ? '' : `<p class="t">${hl(q.text, words)}</p>`}${q.note ? `<p class="n">${esc(q.note)}</p>` : ''}
-<div class="meta"><span class="big">Asked ${times(q.times)}</span><span>${esc(q.style || TYPES[q.type])}</span><span>${esc(marksText(q))}</span></div>${q.marksNote ? `<p class="n">Marks: ${esc(q.marksNote)}</p>` : ''}
-${strip(q, ramp)}${q.unknownYear ? `<p class="n">${times(q.unknownYear)[0].toUpperCase() + times(q.unknownYear).slice(1)} in papers whose year is not given.</p>` : ''}${papers(q)}
+${open ? head + rest : `<details><summary>${head}<span class="see">Years and papers</span></summary>${rest}</details>`}
 <div class="acts"><button class="act tick" data-act="done" aria-pressed="${d}">${icon('tick')}<span>${d ? 'Done' : 'Mark done'}</span></button><button class="act star" data-act="save" aria-pressed="${s}">${icon('star')}<span>${s ? 'Bookmarked' : 'Bookmark'}</span></button></div></article>`;
 }

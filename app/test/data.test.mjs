@@ -1,7 +1,7 @@
 // Checks the counting in src/data.js against data.json read in a second, simpler way.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { build, search, top, inYear, countTypes } from '../src/data.js';
+import { build, search, top, inYear, countTypes, history, paperParts } from '../src/data.js';
 import { modelFor, MODELS } from '../src/models-map.js';
 const read = p => JSON.parse(readFileSync(new URL(p, import.meta.url)));
 const raw = read('../data.json'), pics = read('../pictures/pictures.json'), db = build(read('../data.json'), pics);
@@ -26,5 +26,12 @@ assert.equal(search(db, { marks: 'none' }).length, rows.filter(r => !r.marks.len
 assert.ok(search(db, { q: 'BRACHIAL plexus' }).length > 0 && search(db, { q: 'brachial plexus' })[0].findText.includes('brachial'));
 assert.equal(search(db, { q: 'zzzz' }).length, 0);
 assert.equal(top(db, '', '', 1)[0].times, Math.max(...rows.map(r => r.times)));
+for (const q of db.questions) {      // the years and papers under each question add up to its number, and no paper is lost
+  const h = history(q); assert.equal(h.reduce((n, g) => n + g.n, 0), q.times, q.id); assert.equal(h.reduce((n, g) => n + g.papers.length, 0), q.asked.length, q.id);
+  for (const g of h) assert.equal(g.n, g.year ? q.byYear[g.year] : q.unknownYear, `${q.id} ${g.year}`); assert.ok(h.every((g, i) => !i || h[i - 1].year > g.year));
+}
+const part = (s, id) => { const { exam, when } = paperParts(db.subject.get(s).papers.find(p => p.label === id)); return `${when} | ${exam}`; };
+assert.equal(part('patho', 'Zydus IA-1 Jan-2026'), 'Jan | 1st Internal'); assert.equal(part('psm', 'Zydus Internal 10 May 2022'), '10 May | Internal'); assert.equal(part('fmt', 'Zydus Term-2 Aug 2020'), 'Aug | 2nd Term'); assert.equal(part('anat', 'University Dec 2022 P-I'), 'Dec | Paper I');
+for (const s of db.subjects) for (const p of s.papers) assert.ok(!/IA-|\bP-I|\b20\d\d$|^\W|  /.test(paperParts(p).exam), `${s.id} ${p.label}: ${paperParts(p).exam}`);
 assert.ok(top(db, 'anat', 2024, 20).every(q => q.byYear[2024]));
 console.log('data: all checks passed,', db.questions.length, 'questions,', db.chapters.length, 'chapters');

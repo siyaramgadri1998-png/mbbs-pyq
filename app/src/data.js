@@ -59,3 +59,23 @@ export function top(db, scope, exam, n) {
   const score = q => exam ? q.byYear[exam] || 0 : q.times;
   return pool.filter(score).sort((a, b) => score(b) - score(a) || b.times - a.times).slice(0, n);
 }
+
+// Where a question was asked. The file's short paper names ("Zydus IA-1 Jan-2026") become college, date and exam; the full name stays as "more".
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], NTH = ['', '1st', '2nd', '3rd'];
+const DATE = new RegExp(`(?:\\b(\\d{1,2}) )?\\b(${MONTHS.join('|')})[- ]\\d{4}\\b`), tokens = s => s.toLowerCase().match(/[\p{L}\d]+/gu) || [];
+const PLAIN = new Set(tokens(`university college medical zydus gmers mch mc dahod godhra single paper assessment exam i ii date session ${MONTHS.join(' ')}`));
+export function paperParts(p) {
+  const label = p.label.replace(/\bIA-(\d)/, (_, n) => NTH[n] + ' Internal').replace(/\bIA\b/, 'Internal').replace(/\bTerm-(\d)/, (_, n) => NTH[n] + ' Term'), day = label.match(DATE)?.[1];
+  const exam = label.replace(/^(University|Univ|Zydus|GMERS)\b/, '').replace(DATE, '').replace('(year not given)', '').replace(/\bP-(I+)\b/, 'Paper $1').replace(/\s+/g, ' ').replace(` ${p.year}`, '').replace(/(\S) Paper (?=I)/, '$1, Paper ').replace(/^ ?\((.*)\)$/, '$1').trim();
+  const known = new Set([...PLAIN, ...tokens(exam), String(p.year)]), more = [tokens(p.name).some(t => !known.has(t)) ? p.name : '', /^\d|\(/.test(p.date) ? p.date : ''].filter(Boolean).join(' · ');
+  return { inst: p.inst, uni: p.university, when: p.month ? `${day ? day + ' ' : ''}${MONTHS[p.month - 1]}` : '', exam: exam && exam[0].toUpperCase() + exam.slice(1), more };
+}
+/** [{year, n, papers}], newest first; year 0 holds the papers whose year the file does not give. */
+export function history(q) {
+  const by = new Map(), at = y => by.get(y) || by.set(y, { year: y, n: 0, unnamed: 0, papers: [] }).get(y);
+  for (const a of q.asked) { const p = q.subject.paper.get(a.paper), g = at(p.year || 0); g.n += a.times || 1; g.papers.push({ a, month: p.month || 0, ...paperParts(p) }); }
+  if (q.unnamed) { const g = at(0); g.n += q.unnamed; g.unnamed = q.unnamed; }
+  for (const g of by.values()) g.papers.sort((a, b) => b.month - a.month);
+  return [...by.values()].sort((a, b) => b.year - a.year);
+}
+export const uniTimes = q => sum(q.asked, a => q.subject.paper.get(a.paper).university ? a.times || 1 : 0);
