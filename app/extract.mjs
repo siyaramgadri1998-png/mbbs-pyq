@@ -58,7 +58,7 @@ function subject(key, name, d, notes) {
   };
 }
 
-const data = { title: 'MBBS PYQ 3D', maker: '@siyaram1998', years: [] };
+const data = { title: 'MBBS PYQ By Siyaram', maker: '@siyaram1998', years: [] };
 const src = {};
 for (const s of SOURCES) {
   const html = read(s.file), b = blocks(html), notes = notesOf(html);

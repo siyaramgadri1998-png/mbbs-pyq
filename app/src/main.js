@@ -62,8 +62,8 @@ function render(back) {
 }
 function bar(items) {
   const sw = `<button class="ib" data-act="theme" aria-label="Change to ${theme() === 'dark' ? 'light' : 'dark'} theme">${icon(theme() === 'dark' ? 'sun' : 'moon')}</button>`;
-  $('#bar').innerHTML = `<div class="wrap">${items ? `<button class="ib" data-act="back" aria-label="Back">${icon('back')}</button><div class="crumb">${crumbs(innerWidth < 700 ? items.slice(-2) : items)}</div>` : '<a class="brand" href="#/">MBBS PYQ <i>3D</i></a>'}${sw}</div>`;
-  document.title = (items ? items.at(-1)[0] + ' · ' : '') + 'MBBS PYQ 3D';
+  $('#bar').innerHTML = `<div class="wrap">${items ? `<button class="ib" data-act="back" aria-label="Back">${icon('back')}</button><div class="crumb">${crumbs(innerWidth < 700 ? items.slice(-2) : items)}</div>` : '<a class="brand" href="#/">MBBS PYQ <i>By Siyaram</i></a>'}${sw}</div>`;
+  document.title = (items ? items.at(-1)[0] + ' · ' : '') + 'MBBS PYQ By Siyaram';
 }
 $('#foot').innerHTML = `Made by <b>@siyaram1998</b><br><a href="#/credits">Picture credits</a>`;
 const paint = html => { view.innerHTML = `<div class="wrap">${html}</div>`; };
@@ -201,7 +201,7 @@ function saved() {
   if (mine.length) list($('#bl'), mine.sort(D.byTimes), card());
   $('#rf').onchange = async e => { const f = e.target.files[0]; if (f) bring(await f.text()); };
 }
-function bring(text) { try { const [d, s] = restore(text, db.question); toast(`Added ${plural(d, 'tick')} and ${plural(s, 'bookmark')}`); render(true); } catch { toast('This is not a PYQ 3D backup. Nothing was changed.'); } }
+function bring(text) { try { const [d, s] = restore(text, db.question); toast(`Added ${plural(d, 'tick')} and ${plural(s, 'bookmark')}`); render(true); } catch { toast('This is not an MBBS PYQ backup. Nothing was changed.'); } }
 
 /* ---------- credits ---------- */
 function credits() {
