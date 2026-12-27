@@ -13,6 +13,9 @@ It is built from the analysis Markdown files with `tools/build_mercury.py` and `
 The same 2nd year questions are also told as a scroll story, with a filterable list below it: https://siyaramgadri1998-png.github.io/mbbs-pyq/scroll.html
 `scroll.html` reads its questions from `index.html`, so there is no second copy of the data to update.
 
+Every chapter has its own picture behind its name. `art.js` draws them in the browser (organ shapes from [Health Icons](https://healthicons.org), MIT); after changing it, raise `CACHE` in `sw.js`.
+`tools/make_offline_1st_year.py FILE .` packs the 2nd year page into one offline HTML file.
+
 **3rd year** (Ophthalmology, FMT, PSM, ENT) is a separate site: https://siyaramgadri1998-png.github.io/mbbs-pyq/3rd-year/
 Its data is built from the analysis Markdown files with `tools/build_3rd_year.py`; `tools/make_art_3rd_year.py` draws its subject backgrounds and `tools/make_offline_1st_year.py FILE 3rd-year` packs it into one offline HTML file.
 

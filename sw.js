@@ -1,7 +1,7 @@
 /* Offline support for the 2nd year site; 1st-year/ and 3rd-year/ have their own sw.js. Pages come from the network first, so a new version shows up
    as soon as there is internet; the saved copy is used when offline or slow. */
-const CACHE = 'pyq2-v1';
-const FILES = ['./', 'manifest.webmanifest', 'fonts/inter.woff2', 'fonts/source-serif-4.woff2',
+const CACHE = 'pyq2-v2';
+const FILES = ['./', 'art.js', 'manifest.webmanifest', 'fonts/inter.woff2', 'fonts/source-serif-4.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
